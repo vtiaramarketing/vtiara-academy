@@ -50,6 +50,8 @@ function useAfterAuth() {
 
 export function Login() {
   usePageMeta('Sign in', 'Sign in to your VTIARA Training Academy account.', { noindex: true });
+  // Mobile OTP sign-in needs an SMS provider (and DLT registration in India). Hidden until VITE_MOBILE_LOGIN=true; always on in demo mode.
+  const mobileLogin = import.meta.env.VITE_MOBILE_LOGIN === 'true' || import.meta.env.VITE_DEMO_MODE === 'true';
   const [mode, setMode] = useState<'email' | 'otp'>('email');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -73,10 +75,10 @@ export function Login() {
 
   return (
     <Shell title="Welcome back" subtitle="Sign in to continue your training.">
-      <Tabs tabs={[{ id: 'email', label: 'Email & password' }, { id: 'otp', label: 'Mobile OTP' }]} value={mode} onChange={(m) => { setMode(m); setErr(null); }} />
+      {mobileLogin && <Tabs tabs={[{ id: 'email', label: 'Email & password' }, { id: 'otp', label: 'Mobile OTP' }]} value={mode} onChange={(m) => { setMode(m); setErr(null); }} />}
       {DemoLoginHint && <Suspense fallback={null}><DemoLoginHint /></Suspense>}
       {err && <div className="mt-4"><ErrorNote message={err} /></div>}
-      {mode === 'email' ? (
+      {mode === 'email' || !mobileLogin ? (
         <form onSubmit={submitEmail} className="mt-5 space-y-4">
           <Field label="Email" htmlFor="email"><input id="email" type="email" required autoComplete="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
           <Field label="Password" htmlFor="pw"><input id="pw" type="password" required autoComplete="current-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
