@@ -47,7 +47,12 @@ export function createSupabaseBackend(url: string, anonKey: string): Backend {
         return { id: data.user!.id, email: data.user!.email ?? null };
       },
       onChange(cb) {
-        const { data } = sb.auth.onAuthStateChange(() => cb());
+        const { data } = sb.auth.onAuthStateChange((event) => {
+          // A reset link signs the user in with a recovery session; send them to set a new password
+          // even when the email redirect landed on another page.
+          if (event === 'PASSWORD_RECOVERY' && window.location.pathname !== '/reset-password') { window.location.assign('/reset-password'); return; }
+          cb();
+        });
         return () => data.subscription.unsubscribe();
       },
     },
