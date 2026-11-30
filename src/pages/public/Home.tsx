@@ -59,7 +59,7 @@ export default function Home() {
       {/* 1. Hero */}
       <section className="relative overflow-hidden bg-navy text-white" aria-label="Introduction">
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-teal/30 blur-3xl" />
-        <div className="section relative grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_.9fr] lg:py-24">
+        <div className="section relative grid items-center gap-12 pb-10 pt-14 lg:grid-cols-[1fr_1fr] lg:pb-12 lg:pt-20">
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-gold"><GraduationCap className="h-4 w-4" aria-hidden />{settings.academy_name} · Bangalore</p>
             <h1 className="h-hero !text-white">Build practical skills for a career in aesthetic and clinical care.</h1>
@@ -72,17 +72,27 @@ export default function Home() {
               {['Practical training', 'Expert tutors', 'Verifiable certificates', 'Bangalore branches'].map((t) => <li key={t} className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-accent" aria-hidden />{t}</li>)}
             </ul>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-6 sm:p-8">
-            <p className="text-sm font-semibold text-accent">Your path to certification</p>
-            <ol className="mt-5 space-y-4">
-              {[['Common Core', 'Foundation for every role'], ['Role training', 'Online, academy or blended'], ['Supervised practice', 'Observed by a VTIARA tutor'], ['Assessment', 'Quiz and practical checklist'], ['Verified certificate', 'Number and QR code']].map(([t, d], i) => (
-                <li key={t} className="flex items-center gap-4">
-                  <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold', i === 4 ? 'bg-gold text-navy' : 'bg-white/10 text-white')}>{i === 4 ? <Award className="h-4 w-4" aria-hidden /> : i + 1}</span>
-                  <span><span className={cn('block font-semibold', i === 4 && 'text-gold')}>{t}</span><span className="text-sm text-white/60">{d}</span></span>
-                </li>
-              ))}
-            </ol>
+          <div className="relative mx-auto w-full max-w-xl lg:max-w-none" aria-hidden="false">
+            <div className="grid grid-cols-5 grid-rows-2 gap-3 sm:gap-4">
+              <img src="/courses/skin_therapist.jpg" alt="Skin therapist training in progress" className="col-span-3 row-span-2 h-full min-h-[18rem] w-full rounded-3xl object-cover shadow-lift sm:min-h-[24rem]" />
+              <img src="/courses/all.jpg" alt="Clinic team learning together" className="col-span-2 h-36 w-full rounded-3xl object-cover shadow-lift sm:h-44" />
+              <img src="/courses/staff_nurse.jpg" alt="Staff nurse" className="col-span-2 h-36 w-full rounded-3xl object-cover object-top shadow-lift sm:h-44" />
+            </div>
+            <div className="absolute -bottom-5 left-3 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-navy shadow-lift sm:left-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-navy"><Award className="h-5 w-5" aria-hidden /></span>
+              <span><span className="block text-sm font-bold leading-tight">Verified certificate</span><span className="text-xs text-navy/60">Number and QR code on every one</span></span>
+            </div>
           </div>
+        </div>
+        <div className="section relative -mt-2 pb-24 lg:pb-28">
+          <ol className="grid gap-3 rounded-3xl border border-white/10 bg-white/[0.06] p-4 sm:grid-cols-2 lg:grid-cols-5 lg:p-5" aria-label="Your path to certification">
+            {[['Common Core', 'Foundation for every role'], ['Role training', 'Online, academy or blended'], ['Supervised practice', 'Observed by a VTIARA tutor'], ['Assessment', 'Quiz and practical checklist'], ['Verified certificate', 'Number and QR code']].map(([t, d], i) => (
+              <li key={t} className="flex items-center gap-3">
+                <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold', i === 4 ? 'bg-gold text-navy' : 'bg-white/10 text-white')}>{i === 4 ? <Award className="h-4 w-4" aria-hidden /> : i + 1}</span>
+                <span className="leading-tight"><span className={cn('block text-sm font-semibold', i === 4 && 'text-gold')}>{t}</span><span className="text-xs text-white/60">{d}</span></span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
