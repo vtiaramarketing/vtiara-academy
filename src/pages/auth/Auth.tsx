@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Mail, Smartphone, Upload } from 'lucide-react';
 import { backend, isDemo, useQuery } from '@/lib/db';
 import { useAuth } from '@/lib/auth';
-import { Button, ErrorNote, Field, Notice, Tabs } from '@/components/ui';
+import { Button, ErrorNote, Field, Notice, PasswordInput, Tabs } from '@/components/ui';
 import type { Branch } from '@/lib/types';
 import { usePageMeta } from '@/lib/seo';
 
@@ -81,7 +81,7 @@ export function Login() {
       {mode === 'email' || !mobileLogin ? (
         <form onSubmit={submitEmail} className="mt-5 space-y-4">
           <Field label="Email" htmlFor="email"><input id="email" type="email" required autoComplete="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
-          <Field label="Password" htmlFor="pw"><input id="pw" type="password" required autoComplete="current-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+          <Field label="Password" htmlFor="pw"><PasswordInput id="pw" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
           <div className="text-right"><Link to="/forgot-password" className="text-sm font-semibold text-teal">Forgot password?</Link></div>
           <Button className="btn-primary w-full" loading={busy}><Mail className="h-4 w-4" />Sign in</Button>
         </form>
@@ -177,7 +177,7 @@ export function Signup() {
           <Field label="City" htmlFor="c"><input id="c" required className="input" value={f.city} onChange={set('city')} /></Field>
         </div>
         <Field label="Email" htmlFor="e"><input id="e" type="email" required className="input" value={f.email} onChange={set('email')} autoComplete="email" /></Field>
-        <Field label="Password" htmlFor="p" hint="At least 8 characters."><input id="p" type="password" required minLength={8} className="input" value={f.password} onChange={set('password')} autoComplete="new-password" /></Field>
+        <Field label="Password" htmlFor="p" hint="At least 8 characters."><PasswordInput id="p" required minLength={8} value={f.password} onChange={set('password')} autoComplete="new-password" /></Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Role you are training for" htmlFor="r"><select id="r" className="input" value={f.job_role} onChange={set('job_role')}>{JOB_ROLES.map((r) => <option key={r}>{r}</option>)}</select></Field>
           <Field label="Preferred language" htmlFor="l"><select id="l" className="input" value={f.preferred_language} onChange={set('preferred_language')}>{LANGUAGES.map((r) => <option key={r}>{r}</option>)}</select></Field>

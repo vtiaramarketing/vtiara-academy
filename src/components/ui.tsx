@@ -1,6 +1,6 @@
-import { cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState, type ReactElement, type ReactNode, type ButtonHTMLAttributes } from 'react';
+import { cloneElement, createContext, isValidElement, useCallback, useContext, useEffect, useId, useRef, useState, type ReactElement, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, CheckCircle2, Info, Loader2, ShieldCheck, X, GraduationCap, Syringe, Sparkles, Brush, Headphones, Stethoscope, Briefcase, Users } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Eye, EyeOff, Info, Loader2, ShieldCheck, X, GraduationCap, Syringe, Sparkles, Brush, Headphones, Stethoscope, Briefcase, Users } from 'lucide-react';
 import { cn, courseGradient, DISCLAIMER } from '@/lib/utils';
 import type { Course } from '@/lib/types';
 
@@ -160,6 +160,20 @@ export function Disclaimer({ className }: { className?: string }) {
     <div className={cn('flex gap-3 rounded-2xl border border-gold/50 bg-gold-soft/70 px-4 py-3 text-sm text-navy', className)}>
       <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden />
       <p><span className="font-semibold">Scope of practice. </span>{DISCLAIMER}</p>
+    </div>
+  );
+}
+
+/** Password box with a show/hide eye button. Accepts all normal input props. */
+export function PasswordInput({ className, ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <input {...props} type={show ? 'text' : 'password'} className={cn('input pr-11', className)} />
+      <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} tabIndex={-1}
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-navy/50 hover:text-navy focus-visible:text-navy">
+        {show ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+      </button>
     </div>
   );
 }

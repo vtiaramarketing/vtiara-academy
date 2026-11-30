@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { backend } from '@/lib/db';
-import { Button, ErrorNote, Field, Logo, useAction } from '@/components/ui';
+import { Button, ErrorNote, Field, Logo, PasswordInput, useAction } from '@/components/ui';
 import { usePageMeta } from '@/lib/seo';
 
 export default function ResetPassword() {
@@ -23,8 +23,8 @@ export default function ResetPassword() {
         <h1 className="font-display text-2xl font-semibold">Set a new password</h1>
         <p className="text-sm text-navy/65">Open this page from the link in your reset email, then choose a new password.</p>
         {err && <ErrorNote message={err} />}
-        <Field label="New password" htmlFor="np"><input id="np" type="password" autoComplete="new-password" className="input" value={pw} onChange={(e) => setPw(e.target.value)} required /></Field>
-        <Field label="Confirm password" htmlFor="np2"><input id="np2" type="password" autoComplete="new-password" className="input" value={pw2} onChange={(e) => setPw2(e.target.value)} required /></Field>
+        <Field label="New password" htmlFor="np"><PasswordInput id="np" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} required /></Field>
+        <Field label="Confirm password" htmlFor="np2"><PasswordInput id="np2" autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} required /></Field>
         <Button className="btn-primary w-full" loading={busy} type="submit">Update password</Button>
         <p className="text-center text-sm"><Link to="/login" className="text-teal">Back to sign in</Link></p>
       </form>

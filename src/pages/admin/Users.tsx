@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { backend, useQuery } from '@/lib/db';
-import { Badge, Button, ErrorNote, Field, Modal, Notice, PageHeader, Spinner, Table, useAction, useToast } from '@/components/ui';
+import { Badge, Button, ErrorNote, Field, Modal, Notice, PageHeader, PasswordInput, Spinner, Table, useAction, useToast } from '@/components/ui';
 import { downloadCsv, ROLE_LABEL } from '@/lib/utils';
 import type { Branch, Profile, RoleKey } from '@/lib/types';
 
@@ -62,7 +62,7 @@ export default function Users() {
         <div className="space-y-4">
           {(['full_name', 'email', 'mobile', 'city', 'job_role'] as const).map((k) => <Field key={k} label={k.replace('_', ' ').replace(/^./, (c) => c.toUpperCase())}><input className="input" value={nf[k]} onChange={(e) => setNf({ ...nf, [k]: e.target.value })} /></Field>)}
           <Field label="Access role"><select className="input" value={nf.role} onChange={(e) => setNf({ ...nf, role: e.target.value })}>{ROLES.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}</select></Field>
-          <Field label="Temporary password" hint="Leave blank to generate a temporary password."><input className="input" type="password" value={nf.password} onChange={(e) => setNf({ ...nf, password: e.target.value })} /></Field>
+          <Field label="Temporary password" hint="Leave blank to generate a temporary password."><PasswordInput value={nf.password} onChange={(e) => setNf({ ...nf, password: e.target.value })} /></Field>
           <div className="flex justify-end gap-2"><button className="btn-outline" onClick={() => setCreating(false)}>Cancel</button><Button className="btn-primary" loading={busy} onClick={create}>Create</Button></div>
         </div>
       </Modal>
