@@ -46,7 +46,7 @@ function html(title: string, body: string, link: string | null) {
     </td></tr>
     <tr><td style="padding:26px 44px 0"><div style="border-top:1px solid #E3E9EF;font-size:0;line-height:0">&nbsp;</div></td></tr>
     <tr><td style="padding:18px 44px 30px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.7;color:#6b7c8d">
-      Need help? Write to <a href="mailto:manager@vtiaraclinic.com" style="color:${TEAL};text-decoration:none">manager@vtiaraclinic.com</a> or call <a href="tel:+916361347722" style="color:${TEAL};text-decoration:none">+91 63613 47722</a>.
+      Need help? Write to <a href="mailto:academy@vtiaraclinic.com" style="color:${TEAL};text-decoration:none">academy@vtiaraclinic.com</a> or call <a href="tel:+916361347722" style="color:${TEAL};text-decoration:none">+91 63613 47722</a>.
     </td></tr>
     <tr><td style="background:${NAVY};padding:22px 44px;font-family:Arial,Helvetica,sans-serif;text-align:center">
       <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#ffffff;letter-spacing:0.5px">VTIARA Training Academy</p>

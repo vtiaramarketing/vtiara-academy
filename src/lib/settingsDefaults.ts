@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS: AcademySettings = {
   id: 1,
   academy_name: 'VTIARA Training Academy',
   tagline: 'Structured online, academy and supervised training for safe, consistent VTIARA care.',
-  academy_address: null, academy_maps_url: null, academy_phone: null, academy_whatsapp: null, academy_email: null, academy_hours: null,
+  academy_address: null, academy_maps_url: null, academy_phone: null, academy_whatsapp: null, academy_email: 'academy@vtiaraclinic.com', academy_hours: null,
   clinic_name: 'VTIARA Hair & Skin Clinic',
   clinic_website: 'https://vtiaraclinic.com',
   clinic_address: '1st Floor, Chinmaya Mission Hospital Road, near Indiranagar Metro Station, Hoysala Nagar, Indiranagar, Bangalore, Karnataka 560 038',
