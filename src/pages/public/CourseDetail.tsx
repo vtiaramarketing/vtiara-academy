@@ -79,7 +79,7 @@ export default function CourseDetail() {
               <ContactCtas course={c} dark className="mt-4" />
             </div>
           </div>
-          <CourseImage course={c} className="hidden h-64 w-full rounded-3xl lg:block" />
+          <CourseImage course={c} className="h-52 w-full rounded-3xl sm:h-72 lg:h-80" />
         </div>
       </section>
 

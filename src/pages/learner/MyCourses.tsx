@@ -16,7 +16,7 @@ export default function MyCourses() {
             const c = d.courses.find((x) => x.id === e.course_id)!;
             return (
               <Link key={e.id} to={`/app/courses/${c.slug}`} className="card group overflow-hidden !p-0 transition hover:shadow-lift">
-                <CourseImage course={c} className="h-32 w-full" />
+                <CourseImage course={c} className="h-44 w-full" />
                 <div className="p-5">
                   <Badge tone={enrolBadge(e).tone}>{enrolBadge(e).label}</Badge>
                   <h3 className="mt-2 font-semibold group-hover:text-teal">{c.title}</h3>

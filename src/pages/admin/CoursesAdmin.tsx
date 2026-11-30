@@ -100,7 +100,7 @@ export default function CoursesAdmin() {
             <legend className="px-2 text-sm font-semibold">Thumbnail</legend>
             {edit.id ? (
               <div className="flex flex-wrap items-center gap-4">
-                <CourseImage course={{ ...(edit as Course), code: edit.code ?? 'NEW', title: edit.title ?? 'Course', role_key: edit.role_key ?? null }} className="h-20 w-36 rounded-xl" />
+                <CourseImage course={{ ...(edit as Course), code: edit.code ?? 'NEW', title: edit.title ?? 'Course', role_key: edit.role_key ?? null }} className="h-28 w-48 rounded-xl" />
                 <Field label="Upload image" hint="JPG, PNG or WebP, up to 3 MB. Replaces the placeholder."><input type="file" accept="image/jpeg,image/png,image/webp" className="input" onChange={(e) => setThumb(e.target.files?.[0] ?? null)} /></Field>
               </div>
             ) : <p className="text-sm text-navy/65">Save the course first, then reopen it to upload a thumbnail.</p>}

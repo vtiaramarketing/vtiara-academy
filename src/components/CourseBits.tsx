@@ -46,7 +46,7 @@ export function CourseCard({ course }: { course: Course }) {
   return (
     <article className={cn('card group flex flex-col overflow-hidden !p-0 transition hover:-translate-y-0.5 hover:shadow-lift', soon && 'opacity-90')}>
       <div className="relative">
-        <CourseImage course={course} className="h-40 w-full" />
+        <CourseImage course={course} className="h-52 w-full sm:h-56" />
         {soon && <span className="absolute right-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-bold text-navy">Coming Soon</span>}
       </div>
       <div className="flex flex-1 flex-col p-5">

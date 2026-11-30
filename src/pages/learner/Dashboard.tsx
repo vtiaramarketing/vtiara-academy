@@ -111,7 +111,7 @@ export default function Dashboard() {
                   const c = course(e.course_id);
                   return (
                     <div key={e.id} className="card flex flex-col gap-4 !p-4 sm:flex-row">
-                      <CourseImage course={c} className="h-28 w-full shrink-0 rounded-xl sm:w-40" />
+                      <CourseImage course={c} className="h-40 w-full shrink-0 rounded-xl sm:h-36 sm:w-56" />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-start justify-between gap-2"><Link to={`/app/courses/${c.slug}`} className="font-semibold hover:text-teal">{c.title}</Link><Badge tone={enrolBadge(e).tone}>{enrolBadge(e).label}</Badge></div>
                         <div className="mt-3 flex items-center gap-3"><div className="flex-1"><ProgressBar value={e.progress_pct} label={`${c.title} progress`} /></div><span className="text-sm font-semibold tabular-nums">{e.progress_pct}%</span></div>
