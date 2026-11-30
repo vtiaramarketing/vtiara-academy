@@ -1,13 +1,14 @@
 // Edge Function: emails an in-app notification to its recipient.
 // Called by the database (pg_net) right after public.notify() inserts a notification.
 // Secrets (Supabase dashboard > Edge Functions > Secrets): SMTP_PASS (required).
-// Optional: SMTP_HOST (smtp.hostinger.com), SMTP_PORT (465), SMTP_USER and MAIL_FROM (academy@vtiaraclinic.com), SITE_URL.
+// Optional: SMTP_HOST (smtp.hostinger.com), SMTP_PORT (465), SMTP_USER and MAIL_FROM (the sending mailbox), REPLY_TO, SITE_URL.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import nodemailer from 'npm:nodemailer@6';
 
 const SITE = Deno.env.get('SITE_URL') ?? 'https://academy.vtiaraclinic.com';
 const USER = Deno.env.get('SMTP_USER') ?? 'academy@vtiaraclinic.com';
 const FROM = Deno.env.get('MAIL_FROM') ?? USER;
+const REPLY_TO = Deno.env.get('REPLY_TO') ?? 'academy@vtiaraclinic.com';
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const SKIP = /\.(demo|test|invalid|example|localhost)$/i;
 
@@ -73,7 +74,7 @@ Deno.serve(async (req) => {
     const link = n.link ? (n.link.startsWith('http') ? n.link : SITE + n.link) : null;
     const t = nodemailer.createTransport({ host: Deno.env.get('SMTP_HOST') ?? 'smtp.hostinger.com', port: Number(Deno.env.get('SMTP_PORT') ?? 465), secure: Number(Deno.env.get('SMTP_PORT') ?? 465) === 465, auth: { user: USER, pass } });
     try {
-      await t.sendMail({ from: `"VTIARA Training Academy" <${FROM}>`, to, subject: `${n.title} | VTIARA Training Academy`, text: `${n.body ?? ''}${link ? `\n\n${link}` : ''}`, html: html(n.title, n.body ?? '', link) });
+      await t.sendMail({ from: `"VTIARA Training Academy" <${FROM}>`, replyTo: REPLY_TO, to, subject: `${n.title} | VTIARA Training Academy`, text: `${n.body ?? ''}${link ? `\n\n${link}` : ''}`, html: html(n.title, n.body ?? '', link) });
     } catch (e) {
       await admin.from('notifications').update({ emailed_at: null }).eq('id', id);
       console.error('send failed', (e as Error).message);
