@@ -24,26 +24,26 @@ def points(tr):
 CSS = """
 @page { size: A4; margin: 16mm 18mm 20mm 18mm }
 * { box-sizing: border-box }
-body { font-family: 'Inter', Arial, sans-serif; color: #0D2137; font-size: 11pt; line-height: 1.55; margin: 0 }
+body { font-family: 'Inter', Arial, sans-serif; color: #0D2137; font-size: 10.3pt; line-height: 1.55; font-weight: 400; color: #34495e; margin: 0 }
 .top { background: #0D2137; height: 8px } .gold { background: #C9A227; height: 3px }
 .wrap { padding: 0 }
 header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 10px; border-bottom: 1px solid #E3E9EF }
 header img { height: 38px } header .tag { font-size: 8.5pt; letter-spacing: 1.6px; text-transform: uppercase; color: #1F7A99; font-weight: 700 }
 .eyebrow { margin: 22px 0 4px; font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; color: #1F7A99; font-weight: 700 }
-h1 { margin: 0 0 8px; font-size: 24pt; line-height: 1.2; color: #0D2137 }
+h1 { margin: 0 0 8px; font-size: 26pt; font-weight: 800; line-height: 1.2; color: #0D2137 }
 .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px }
 .chip { background: #EEF2F6; border-radius: 99px; padding: 3px 12px; font-size: 9pt; font-weight: 600; color: #3b4f63 }
 .outcome { border-left: 4px solid #C9A227; background: #FBF7E8; padding: 12px 16px; border-radius: 0 12px 12px 0; margin: 0 0 18px; break-inside: avoid }
 .outcome b { display: block; font-size: 8.5pt; letter-spacing: 1.6px; text-transform: uppercase; color: #8a6d0b; margin-bottom: 3px }
 .lesson { break-before: page; padding: 0 0 4px; margin: 0 0 14px } .lesson.short { break-before: auto; border: 1px solid #E3E9EF; border-radius: 14px; padding: 14px 18px 8px; break-inside: avoid; margin: 0 0 14px }
-.lesson h2 { margin: 0 0 6px; font-size: 13.5pt; color: #0D2137; display: flex; gap: 10px; align-items: baseline }
-.lesson h2 span.n { background: #0D2137; color: #fff; border-radius: 99px; font-size: 9pt; padding: 1px 9px; font-weight: 700 }
-.lesson .min { margin-left: auto; font-size: 9pt; color: #6b7c8d; font-weight: 500 }
+.lesson h2 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #C9A227; font-size: 18pt; font-weight: 800; color: #0D2137; display: flex; gap: 10px; align-items: baseline }
+.lesson h2 span.n { background: #0D2137; color: #fff; border-radius: 99px; font-size: 11pt; padding: 2px 12px; font-weight: 700 }
+.lesson .min { margin-left: auto; white-space: nowrap; font-size: 9pt; color: #6b7c8d; font-weight: 500 }
 ul { margin: 4px 0 8px 0; padding-left: 20px } li { margin: 4px 0 }
 li::marker { color: #1F7A99 }
 .practice { background: #E8F3F7; border-radius: 10px; padding: 8px 14px; margin: 6px 0 10px; font-size: 10.2pt }
 .practice b, .practice strong { color: #1F7A99; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 1.2px }
-h3 { font-size: 11pt; margin: 18px 0 6px } .lesson h2 { break-after: avoid } h4 { font-size: 11pt; margin: 14px 0 4px; color: #1F7A99; break-after: avoid } p { margin: 4px 0 8px } tr { break-inside: avoid } .obj { background: #F4F7FA; border-radius: 10px; padding: 8px 14px 4px; margin: 6px 0 8px; break-inside: avoid } .obj b { font-size: 8.5pt; letter-spacing: 1.2px; text-transform: uppercase; color: #3b4f63 } .box { border-left: 4px solid #1F7A99; background: #E8F3F7; padding: 8px 14px; border-radius: 0 10px 10px 0; margin: 8px 0; break-inside: avoid } .box b { color: #1F7A99; font-size: 8.5pt; letter-spacing: 1.2px; text-transform: uppercase; display: block } .dd { display: flex; gap: 12px; break-inside: avoid } .dd > div { flex: 1; border-radius: 10px; padding: 6px 12px; font-size: 10.2pt } .dd .do { background: #EAF6EE } .dd .dont { background: #FCEDED } .dd b { font-size: 8.5pt; letter-spacing: 1.2px; text-transform: uppercase } .qa td:first-child { width: 48% } .terms { font-size: 10pt; color: #3b4f63; margin: 6px 0 8px } ol { margin: 4px 0 8px; padding-left: 22px } ol li::marker { color: #1F7A99; font-weight: 700 }
+h3 { font-size: 13pt; font-weight: 800; margin: 18px 0 6px; padding: 3px 0 3px 10px; border-left: 4px solid #C9A227; background: #F4F7FA } .lesson h2 { break-after: avoid } h4 { font-size: 12.5pt; font-weight: 800; margin: 18px 0 6px; padding: 3px 0 3px 10px; border-left: 4px solid #C9A227; color: #0D2137; background: #F4F7FA; break-after: avoid } p { margin: 4px 0 8px } tr { break-inside: avoid } .obj { background: #F4F7FA; border-radius: 10px; padding: 8px 14px 4px; margin: 6px 0 8px; break-inside: avoid } .obj b { font-size: 8.5pt; letter-spacing: 1.2px; text-transform: uppercase; color: #3b4f63 } .box { border-left: 4px solid #1F7A99; background: #E8F3F7; padding: 8px 14px; border-radius: 0 10px 10px 0; margin: 8px 0; break-inside: avoid } .box b { color: #1F7A99; font-size: 8.5pt; letter-spacing: 1.2px; text-transform: uppercase; display: block } .dd { display: flex; gap: 12px; break-inside: avoid } .dd > div { flex: 1; border-radius: 10px; padding: 6px 12px; font-size: 10.2pt } .dd .do { background: #EAF6EE } .dd .dont { background: #FCEDED } .dd b { font-size: 8.5pt; letter-spacing: 1.2px; text-transform: uppercase } .qa td:first-child { width: 48% } .terms { font-size: 10pt; color: #3b4f63; margin: 6px 0 8px } ol { margin: 4px 0 8px; padding-left: 22px } ol li::marker { color: #1F7A99; font-weight: 700 }
 table { border-collapse: collapse; width: 100%; font-size: 10pt; break-inside: avoid } td, th { border: 1px solid #D5DEE7; padding: 6px 10px; text-align: left } th { background: #EEF2F6; font-size: 9pt; text-transform: uppercase; letter-spacing: 1px }
 .final { break-before: page; break-inside: avoid } .notes { margin-top: 12px; break-inside: avoid } .notes .line { border-bottom: 1px solid #C9D3DD; height: 24px }
 .disc { margin-top: 10px; font-size: 8.5pt; color: #6b7c8d; border-top: 1px solid #E3E9EF; padding-top: 8px }
