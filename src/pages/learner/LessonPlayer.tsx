@@ -144,7 +144,8 @@ export default function LessonPlayer() {
 }
 
 function ResourceLink({ r }: { r: LessonResource }) {
-  const open = async () => { const u = await backend.storage.signedUrl('course-resources', r.file_path); if (u) window.open(u, '_blank'); };
+  // Files shipped with the site (study-notes PDFs) are stored as '/resources/...'; uploaded files live in private storage.
+  const open = async () => { const u = r.file_path.startsWith('/') || r.file_path.startsWith('http') ? r.file_path : await backend.storage.signedUrl('course-resources', r.file_path); if (u) window.open(u, '_blank', 'noopener'); };
   return <button onClick={open} className="flex w-full items-center justify-between gap-3 rounded-xl bg-pale px-4 py-3 text-left text-sm font-medium hover:bg-accent/10"><span className="flex items-center gap-2"><FileText className="h-4 w-4 text-teal" />{r.title}</span><Download className="h-4 w-4 text-teal" /></button>;
 }
 
