@@ -11,7 +11,7 @@ export function createUnavailableBackend(): Backend {
     auth: {
       getUser: async () => null,
       signIn: async () => off(), signUp: async () => off(), signOut: async () => undefined,
-      sendPasswordReset: async () => off(), updatePassword: async () => off(), sendOtp: async () => off(), verifyOtp: async () => off(),
+      sendPasswordReset: async () => off(), resendConfirmation: async () => off(), updatePassword: async () => off(), sendOtp: async () => off(), verifyOtp: async () => off(),
       onChange: () => () => undefined,
     },
     select: async () => off(), insert: async () => off(), update: async () => off(), remove: async () => off(), rpc: async () => off(),

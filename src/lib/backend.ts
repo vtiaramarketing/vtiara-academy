@@ -25,6 +25,7 @@ export interface Backend {
     signUp(input: SignUpInput): Promise<{ user: AuthUser | null; needsConfirmation: boolean }>;
     signOut(): Promise<void>;
     sendPasswordReset(email: string): Promise<void>;
+    resendConfirmation(email: string): Promise<void>;
     updatePassword(password: string): Promise<void>;
     sendOtp(mobile: string): Promise<void>;
     verifyOtp(mobile: string, token: string): Promise<AuthUser>;

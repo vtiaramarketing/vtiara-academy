@@ -33,6 +33,10 @@ export function createSupabaseBackend(url: string, anonKey: string): Backend {
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/reset-password' });
         fail(error);
       },
+      async resendConfirmation(email) {
+        const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: window.location.origin + '/login' } });
+        fail(error);
+      },
       async updatePassword(password) {
         const { error } = await sb.auth.updateUser({ password });
         fail(error);

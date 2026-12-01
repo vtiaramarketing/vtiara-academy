@@ -536,6 +536,7 @@ export function createDemoBackend(): Backend {
       },
       async signOut() { S.session = null; persist(); notify(); },
       async sendPasswordReset(email) { if (!email) fail('Enter your email'); },
+      async resendConfirmation(email) { if (!email) fail('Enter your email'); },
       async updatePassword(password) { if (password.length < 8) fail('Use at least 8 characters'); },
       async sendOtp(mobile) { if (!/^\+?\d{10,13}$/.test(mobile.replace(/\s/g, ''))) fail('Enter a valid 10-digit mobile number'); },
       async verifyOtp(mobile, token) {

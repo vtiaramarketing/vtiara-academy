@@ -60,11 +60,13 @@ export function Login() {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [unconfirmed, setUnconfirmed] = useState(false);
+  const [resent, setResent] = useState(false);
   const after = useAfterAuth();
 
   const go = async (fn: () => Promise<{ id: string }>) => {
-    setBusy(true); setErr(null);
-    try { const u = await fn(); await after(u.id); } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+    setBusy(true); setErr(null); setUnconfirmed(false); setResent(false);
+    try { const u = await fn(); await after(u.id); } catch (e: any) { setUnconfirmed(/not confirmed/i.test(e.message)); setErr(/not confirmed/i.test(e.message) ? 'Your email is not confirmed yet. Open the confirmation email we sent you, or get a new one below.' : e.message); } finally { setBusy(false); }
   };
   const submitEmail = (e: FormEvent) => { e.preventDefault(); go(() => backend.auth.signIn(email, password)); };
   const submitOtp = async (e: FormEvent) => {
@@ -78,6 +80,12 @@ export function Login() {
       {mobileLogin && <Tabs tabs={[{ id: 'email', label: 'Email & password' }, { id: 'otp', label: 'Mobile OTP' }]} value={mode} onChange={(m) => { setMode(m); setErr(null); }} />}
       {DemoLoginHint && <Suspense fallback={null}><DemoLoginHint /></Suspense>}
       {err && <div className="mt-4"><ErrorNote message={err} /></div>}
+      {unconfirmed && (
+        <div className="mt-3">
+          {resent ? <Notice title="New email sent">Check your inbox (and Spam) and open the newest email. Older links will not work.</Notice>
+            : <button type="button" className="btn-outline w-full" disabled={busy} onClick={async () => { setBusy(true); try { await backend.auth.resendConfirmation(email); setResent(true); setErr(null); } catch (x: any) { setErr(x.message); } finally { setBusy(false); } }}>Send me a new confirmation email</button>}
+        </div>
+      )}
       {mode === 'email' || !mobileLogin ? (
         <form onSubmit={submitEmail} className="mt-5 space-y-4">
           <Field label="Email" htmlFor="email"><input id="email" type="email" required autoComplete="email" className="input" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
