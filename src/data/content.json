@@ -90,10 +90,10 @@
               "transcript": "Key points:\n- Dress code, ID badge, nails, hair, light perfume; punctuality, attendance and leave rules\n- Phone use on the floor; no gossip about patients; no photos without consent"
             },
             {
-              "title": "Anti-harassment (POSH) and good service",
+              "title": "Respectful workplace and good service",
               "minutes": 60,
               "description": null,
-              "transcript": "Key points:\n- Anti-harassment policy (POSH) and whom to approach\n- Practice: discuss good and bad service scenes and write 3 rules each"
+              "transcript": "Key points:\n- Respectful behaviour, how to raise a concern and whom to approach\n- Practice: discuss good and bad service scenes and write 3 rules each"
             }
           ]
         },
@@ -432,15 +432,15 @@
           },
           {
             "cat": "Workplace conduct",
-            "q": "Who do you tell about harassment?",
+            "q": "Who do you tell if you have a concern about how someone is treated at work?",
             "o": [
               "Nobody; it is private",
               "Only a friend at work",
-              "The POSH Internal Committee or the HR lead",
+              "Your branch manager or the HR lead",
               "Post about it on social media"
             ],
             "c": 2,
-            "e": "Report to the POSH Internal Committee or HR lead."
+            "e": "Tell your branch manager or HR lead early."
           },
           {
             "cat": "Emergencies",

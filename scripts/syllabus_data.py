@@ -13,7 +13,7 @@ MODULES[1] = dict(
     objectives=[
         'State the VTIARA values in your own words and give one example of each from daily work.',
         'Follow the dress code, attendance and conduct rules without reminders.',
-        'Explain what sexual harassment is, why it is not tolerated and whom to approach.',
+        'Describe respectful behaviour at work and whom to approach with a concern.',
         'Describe the difference between good and poor service using real examples.',
     ],
     lessons=[
@@ -85,29 +85,28 @@ MODULES[1] = dict(
             terms=[('Conduct', 'How we behave at work.'), ('Consent', 'A person\'s clear permission, given freely after they understand.')],
         ),
         dict(
-            obj=['Explain in simple words what sexual harassment is.', 'Know the legal framework (POSH Act, 2013) at a basic level.', 'Know how and whom to complain to, and the time limits.', 'Describe good service and poor service with examples.'],
+            obj=['Describe what respectful behaviour at work looks like.', 'Know what behaviour is not acceptable at VTIARA.', 'Know how and whom to raise a concern with, and that you will not be punished for it.', 'Describe good service and poor service with examples.'],
             blocks=[
-                ('h', 'Part A: A safe workplace (POSH)'),
-                ('p', 'The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (called the POSH Act) protects women from sexual harassment at work. Beyond the law, VTIARA expects every person to treat every other person with respect.'),
-                ('p', 'Sexual harassment is any unwelcome behaviour of a sexual nature. It includes:'),
+                ('h', 'Part A: A respectful and safe workplace'),
+                ('p', 'Every person at VTIARA, whether a colleague, a patient or a visitor, is treated with respect and dignity. A respectful workplace is also a safe one: people do their best work when they feel safe.'),
+                ('p', 'These behaviours are not acceptable at VTIARA:'),
                 ('ul', [
-                    'Unwelcome touching or physical contact, or advances.',
-                    'Asking for sexual favours, or linking work benefits to them.',
-                    'Sexual comments, jokes or remarks about someone\'s body.',
-                    'Showing or sending sexual pictures, messages or videos, including on WhatsApp.',
-                    'Any other unwelcome sexual behaviour, spoken, written or physical.',
+                    'Bullying, shouting, threats or humiliating someone in front of others.',
+                    'Unwelcome touching or invading someone\'s personal space.',
+                    'Offensive jokes, comments or nicknames about a person\'s body, looks, religion, region, language or background.',
+                    'Sending offensive messages, pictures or videos, including on WhatsApp.',
+                    'Treating anyone unfairly because of who they are.',
                 ]),
                 ('p', 'The test is how the behaviour affects the other person, not what the person doing it intended. "It was just a joke" is not a defence.'),
-                ('h', 'How the complaint system works'),
+                ('h', 'How to raise a concern'),
                 ('ul', [
-                    'Workplaces with 10 or more employees must set up an Internal Committee (IC) to receive and inquire into complaints. Where there is no IC (for example fewer than 10 employees, or the complaint is against the employer), the District\'s Local Committee (LC) handles it.',
-                    'The complaint is made in writing. If the woman cannot write it, a member of the committee must help her put it in writing.',
-                    'Time limit: within 3 months of the incident (or of the last incident in a series). The committee can extend this by up to another 3 months if it records in writing why the complaint could not be made earlier.',
-                    'The committee shares a copy of the complaint with the person complained against, within 7 working days.',
-                    'Do not wait. If something is wrong, tell someone early. You do not need proof in hand to speak to the committee or your manager.',
+                    'Speak to your branch manager or HR contact as early as you can. You do not need proof in hand to speak up.',
+                    'You can also put your concern in writing. Your trainer will help if you need support to write it.',
+                    'Your concern is treated seriously and kept confidential, shared only with those who need to know to resolve it.',
+                    'Do not wait. Small problems are easier to fix early.',
                 ]),
-                ('box', 'Whom to approach at VTIARA', f'{CONFIRM}: the name and contact details of the Internal Committee presiding officer and members, your branch manager and the HR contact. Write them here: ______________________'),
-                ('p', 'If you see harassment happening to someone else, you can support them and report it. Retaliation against someone who complains is itself not allowed.'),
+                ('box', 'Whom to approach at VTIARA', f'{CONFIRM}: the name and contact details of your branch manager and the HR contact. Write them here: ______________________'),
+                ('p', 'If you see someone being treated badly, you can support them and report it. Retaliation against someone who raises a concern is itself not allowed.'),
                 ('h', 'Part B: Good and bad service'),
                 ('tbl', ['Good service looks like', 'Poor service looks like'], [
                     ['Greets within 10 seconds, uses the patient\'s name', 'Keeps typing or chatting while the patient waits'],
@@ -119,15 +118,15 @@ MODULES[1] = dict(
             ],
             activity='Group exercise: discuss two service scenes (one good, one poor) from your own experience as a customer. For each, write 3 rules the staff should follow. Share your best rule with the class.',
             check=[
-                ('Is a sexual joke at work acceptable if the person did not mean any harm?', 'No. Unwelcome sexual behaviour is harassment whatever the intention. What matters is how it affects the other person.'),
-                ('Within how long must a complaint normally be made, and can it be extended?', 'Within 3 months of the incident, extendable by up to 3 more months if the committee records the reason.'),
-                ('When does the Local Committee (not the Internal Committee) receive a complaint?', 'When the workplace has no IC (for example fewer than 10 employees) or when the complaint is against the employer.'),
+                ('Is an offensive joke acceptable if the person did not mean any harm?', 'No. What matters is how it affects the other person, not what was intended.'),
+                ('Name two behaviours that are not acceptable at VTIARA.', 'For example: bullying or shouting at someone, offensive jokes or messages, unwelcome touching.'),
+                ('Whom can you speak to if you have a concern at work?', 'Your branch manager or the HR contact. Speak early; you do not need proof in hand.'),
                 ('Write one rule of good service.', 'For example: greet every patient within 10 seconds with a smile.'),
             ],
-            terms=[('POSH', 'Prevention of Sexual Harassment; short name for the 2013 Act.'), ('Internal Committee (IC)', 'The workplace committee that receives and inquires into harassment complaints.'), ('Respondent', 'The person a complaint is made against.')],
+            terms=[('Respect', 'Treating everyone with dignity and courtesy.'), ('Retaliation', 'Punishing someone for raising a concern; not allowed.')],
         ),
     ],
-    summary=['VTIARA\'s four values: safety first, honesty, respect, same standard in every branch.', 'Grooming and conduct are about trust and infection control, not just looks.', 'Harassment is judged by its effect on the other person; complain in writing within 3 months, earlier is better.', 'Good service is simple: greet, listen, explain, keep informed, thank.'],
+    summary=['VTIARA\'s four values: safety first, honesty, respect, same standard in every branch.', 'Grooming and conduct are about trust and infection control, not just looks.', 'Respect is judged by its effect on the other person; raise any concern early with your manager or HR.', 'Good service is simple: greet, listen, explain, keep informed, thank.'],
 )
 
 # ---------------------------------------------------------------- MODULE 2
@@ -657,7 +656,7 @@ MODULES[6] = dict(
 # ---------------------------------------------------------------- MODULE 7
 REVISION_BANK = [
     ('Module 1', 'Name the four VTIARA values.', 'Safety first, honesty, respect, same standard in every branch.'),
-    ('Module 1', 'Within what period should a POSH complaint normally be made?', 'Within 3 months of the incident, extendable by up to 3 months if the reasons are recorded.'),
+    ('Module 1', 'Is an offensive joke acceptable if no harm was meant?', 'No. What matters is how it affects the other person, not what was intended.'),
     ('Module 2', 'What does L-A-S-T stand for?', 'Listen, Apologise, Solve, Thank.'),
     ('Module 2', 'What should you say when a patient asks "Will it work for sure?"', 'Do not promise. The doctor will examine and explain; results vary.'),
     ('Module 3', 'Name the three phases of the hair cycle.', 'Anagen, catagen, telogen.'),
