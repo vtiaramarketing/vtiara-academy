@@ -35,7 +35,7 @@ h1 { margin: 0 0 8px; font-size: 24pt; line-height: 1.2; color: #0D2137 }
 .chip { background: #EEF2F6; border-radius: 99px; padding: 3px 12px; font-size: 9pt; font-weight: 600; color: #3b4f63 }
 .outcome { border-left: 4px solid #C9A227; background: #FBF7E8; padding: 12px 16px; border-radius: 0 12px 12px 0; margin: 0 0 18px; break-inside: avoid }
 .outcome b { display: block; font-size: 8.5pt; letter-spacing: 1.6px; text-transform: uppercase; color: #8a6d0b; margin-bottom: 3px }
-.lesson { border-top: 2px solid #0D2137; padding: 10px 0 4px; margin: 22px 0 14px } .lesson.short { border: 1px solid #E3E9EF; border-radius: 14px; padding: 14px 18px 8px; break-inside: avoid; margin: 0 0 14px }
+.lesson { break-before: page; padding: 0 0 4px; margin: 0 0 14px } .lesson.short { break-before: auto; border: 1px solid #E3E9EF; border-radius: 14px; padding: 14px 18px 8px; break-inside: avoid; margin: 0 0 14px }
 .lesson h2 { margin: 0 0 6px; font-size: 13.5pt; color: #0D2137; display: flex; gap: 10px; align-items: baseline }
 .lesson h2 span.n { background: #0D2137; color: #fff; border-radius: 99px; font-size: 9pt; padding: 1px 9px; font-weight: 700 }
 .lesson .min { margin-left: auto; font-size: 9pt; color: #6b7c8d; font-weight: 500 }
@@ -91,7 +91,6 @@ def module_end(d):
 
 def page(n, title, hours, outcome, body, total):
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
-<div class="top"></div><div class="gold"></div>
 <header><img src="data:image/png;base64,{logo}" alt="VTIARA Training Academy"><span class="tag">Common Core Training · Study notes</span></header>
 <p class="eyebrow">Module {n} of {total}</p><h1>{e(title)}</h1>
 <div class="meta"><span class="chip">{hours}</span><span class="chip">Common Core Training</span><span class="chip">VTIARA Training Academy</span></div>
