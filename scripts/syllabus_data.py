@@ -1,0 +1,673 @@
+# Detailed syllabus for the Common Core Training course (7 modules, 16 lessons, 16 hours).
+# Draft for review by the clinic's Medical Advisor and Academy Head. Clinic-specific facts are marked
+# "Your trainer will confirm" so they are filled in per branch and never invented here.
+# Block types: ('p', text) ('h', text) ('ul', [..]) ('ol', [..]) ('dd', [dos], [donts]) ('box', label, text) ('tbl', [head], [rows])
+
+CONFIRM = 'Your trainer will confirm'
+
+MODULES = {}
+
+# ---------------------------------------------------------------- MODULE 1
+MODULES[1] = dict(
+    intro="This module is the start of your journey. You learn who VTIARA is, what we promise every patient, how we present ourselves and how we treat each other. Everything else in the programme builds on this.",
+    objectives=[
+        'State the VTIARA values in your own words and give one example of each from daily work.',
+        'Follow the dress code, attendance and conduct rules without reminders.',
+        'Explain what sexual harassment is, why it is not tolerated and whom to approach.',
+        'Describe the difference between good and poor service using real examples.',
+    ],
+    lessons=[
+        dict(
+            obj=['Describe who VTIARA is and what each team in a branch does.', 'State the four values and give an example of each.'],
+            blocks=[
+                ('h', 'Who we are'),
+                ('p', 'VTIARA is a hair and skin clinic. Patients come to us worried about something personal: their hair, their skin, how they look and feel. They trust us with that. Every person in a branch, from reception to the doctor, is part of keeping that trust.'),
+                ('p', f'{CONFIRM}: the VTIARA story, the list of branches and the branch map. Write them in your notes during the session.'),
+                ('h', 'Who does what in a branch'),
+                ('tbl', ['Role', 'What they do', 'What they do NOT do'], [
+                    ['Reception / front desk', 'Greets, books appointments, handles phone and billing, guides patients', 'Does not give medical advice or promise results'],
+                    ['Patient counsellor', 'Explains the clinic\'s services and plans in simple words after the doctor\'s advice', 'Does not diagnose or change a treatment plan'],
+                    ['Nurse / clinical assistant', 'Prepares the room and patient, assists the doctor, follows infection-control rules', 'Does not start a procedure without the doctor\'s instruction'],
+                    ['Skin therapist / technician', 'Performs only the procedures they are trained and authorised for, under the doctor\'s plan', 'Does not go beyond their training or authorisation'],
+                    ['Doctor', 'Examines, diagnoses, prescribes and decides treatment', '-'],
+                    ['Branch manager', 'Runs the branch, solves service problems, receives complaints', '-'],
+                ]),
+                ('p', f'Job titles can differ between branches. {CONFIRM} the exact roles and reporting lines in your branch.'),
+                ('h', 'The four values'),
+                ('tbl', ['Value', 'What it means in daily work', 'Example'], [
+                    ['Safety first', 'Patient and staff safety comes before speed, targets and convenience', 'You stop and clean your hands again even when the waiting room is full'],
+                    ['Honesty', 'We say what is true, we admit mistakes early, we never promise results', 'You say "the doctor will examine you and explain" instead of "this will cure it"'],
+                    ['Respect', 'For patients, for colleagues, for privacy and for time', 'You knock before entering a room and speak quietly about patients'],
+                    ['Same standard in every branch', 'A patient gets the same care, hygiene and courtesy wherever they walk in', 'You follow the checklist even when no one is watching'],
+                ]),
+            ],
+            activity='In pairs, pick one value each. Tell your partner about a time (at work, college or home) when you saw that value followed or broken. Then write one sentence: "In my job, [value] means ____."',
+            check=[
+                ('Name the four VTIARA values.', 'Safety first, honesty, respect, same standard in every branch.'),
+                ('A patient asks a nurse, "Will this treatment definitely work?" Which value guides the answer?', 'Honesty. We do not promise results; the doctor explains what is realistic after examining the patient.'),
+                ('Why does "same standard in every branch" matter to a patient?', 'Patients trust the VTIARA name, not one person. They should get the same hygiene, courtesy and safety wherever they go.'),
+            ],
+            terms=[('Value', 'A rule for how we behave that does not change with the situation.'), ('Branch', 'One VTIARA clinic location.')],
+        ),
+        dict(
+            obj=['Present yourself in line with the VTIARA dress code and grooming standard.', 'Follow attendance, punctuality and leave rules.', 'Use your phone and talk about patients in the right way.'],
+            blocks=[
+                ('h', 'Why grooming matters in a clinic'),
+                ('p', 'In a hair and skin clinic, patients look at us first. Clean, neat grooming tells them the place is clean and safe. It is also an infection-control rule: long nails and loose hair carry germs.'),
+                ('h', 'Grooming standard'),
+                ('ul', [
+                    'Wear the VTIARA uniform, clean and ironed, with closed, clean footwear. ' + CONFIRM + ' the uniform for each role.',
+                    'Wear your ID badge on the chest, visible at all times on duty.',
+                    'Nails: short, clean and unpolished or lightly neutral as per branch rule; no artificial nails in clinical areas.',
+                    'Hair: tied back and neat so it does not touch patients or equipment.',
+                    'Jewellery: keep it minimal; no rings with stones, bangles or dangling items in clinical areas, because they trap germs and can injure a patient.',
+                    'Perfume: light or none. Some patients are sensitive to strong smells.',
+                    'Personal hygiene: bath daily, fresh breath, clean hands.',
+                ]),
+                ('h', 'Attendance and punctuality'),
+                ('ul', [
+                    'Reach the branch early enough to be ready at the start time, not just at the gate.',
+                    'Mark attendance as the branch requires. Never mark attendance for someone else.',
+                    'Apply for leave in advance wherever possible and inform your manager early if you are unwell. ' + CONFIRM + ' the leave and notice rules.',
+                    'Training attendance matters: the Common Core certificate needs 100% attendance. If you miss a session, tell your trainer the same day so it can be made up.',
+                ]),
+                ('h', 'Conduct on the floor'),
+                ('dd',
+                 ['Greet colleagues and patients politely', 'Keep personal phones on silent and away from patient areas', 'Speak softly about patients and only where others cannot hear', 'Ask for permission and written consent before any photo of a patient', 'Report problems to your supervisor early'],
+                 ['Gossip about patients, even without names', 'Take photos or videos on the floor for social media', 'Argue with a patient or colleague in front of others', 'Eat or drink in clinical areas', 'Leave your work area without informing someone']),
+            ],
+            activity='Grooming check: pair up and use the list above to check each other for one minute. Say one thing your partner is doing well and one thing to fix tomorrow.',
+            check=[
+                ('Give two reasons why nails must be short and clean in a clinic.', 'Germs collect under long nails (infection control), and long or artificial nails can hurt patients and tear gloves.'),
+                ('A friend asks you to mark their attendance because they are late. What do you do?', 'Say no politely. Marking attendance for someone else is dishonest and breaks conduct rules.'),
+                ('You see an interesting before-and-after result and want to post it. What must happen first?', 'Nothing can be posted without the patient\'s separate written photo consent and the clinic\'s approval. Staff do not take photos on personal phones.'),
+            ],
+            terms=[('Conduct', 'How we behave at work.'), ('Consent', 'A person\'s clear permission, given freely after they understand.')],
+        ),
+        dict(
+            obj=['Explain in simple words what sexual harassment is.', 'Know the legal framework (POSH Act, 2013) at a basic level.', 'Know how and whom to complain to, and the time limits.', 'Describe good service and poor service with examples.'],
+            blocks=[
+                ('h', 'Part A: A safe workplace (POSH)'),
+                ('p', 'The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (called the POSH Act) protects women from sexual harassment at work. Beyond the law, VTIARA expects every person to treat every other person with respect.'),
+                ('p', 'Sexual harassment is any unwelcome behaviour of a sexual nature. It includes:'),
+                ('ul', [
+                    'Unwelcome touching or physical contact, or advances.',
+                    'Asking for sexual favours, or linking work benefits to them.',
+                    'Sexual comments, jokes or remarks about someone\'s body.',
+                    'Showing or sending sexual pictures, messages or videos, including on WhatsApp.',
+                    'Any other unwelcome sexual behaviour, spoken, written or physical.',
+                ]),
+                ('p', 'The test is how the behaviour affects the other person, not what the person doing it intended. "It was just a joke" is not a defence.'),
+                ('h', 'How the complaint system works'),
+                ('ul', [
+                    'Workplaces with 10 or more employees must set up an Internal Committee (IC) to receive and inquire into complaints. Where there is no IC (for example fewer than 10 employees, or the complaint is against the employer), the District\'s Local Committee (LC) handles it.',
+                    'The complaint is made in writing. If the woman cannot write it, a member of the committee must help her put it in writing.',
+                    'Time limit: within 3 months of the incident (or of the last incident in a series). The committee can extend this by up to another 3 months if it records in writing why the complaint could not be made earlier.',
+                    'The committee shares a copy of the complaint with the person complained against, within 7 working days.',
+                    'Do not wait. If something is wrong, tell someone early. You do not need proof in hand to speak to the committee or your manager.',
+                ]),
+                ('box', 'Whom to approach at VTIARA', f'{CONFIRM}: the name and contact details of the Internal Committee presiding officer and members, your branch manager and the HR contact. Write them here: ______________________'),
+                ('p', 'If you see harassment happening to someone else, you can support them and report it. Retaliation against someone who complains is itself not allowed.'),
+                ('h', 'Part B: Good and bad service'),
+                ('tbl', ['Good service looks like', 'Poor service looks like'], [
+                    ['Greets within 10 seconds, uses the patient\'s name', 'Keeps typing or chatting while the patient waits'],
+                    ['Listens fully, then explains in simple words', 'Interrupts, uses jargon, sounds rushed'],
+                    ['Keeps the patient informed about delays and says sorry', 'Says "wait" and gives no information'],
+                    ['Knows what they can and cannot answer and calls the right person', 'Guesses medical answers or promises results'],
+                    ['Thanks the patient and confirms next steps', 'Patient leaves not knowing what to do next'],
+                ]),
+            ],
+            activity='Group exercise: discuss two service scenes (one good, one poor) from your own experience as a customer. For each, write 3 rules the staff should follow. Share your best rule with the class.',
+            check=[
+                ('Is a sexual joke at work acceptable if the person did not mean any harm?', 'No. Unwelcome sexual behaviour is harassment whatever the intention. What matters is how it affects the other person.'),
+                ('Within how long must a complaint normally be made, and can it be extended?', 'Within 3 months of the incident, extendable by up to 3 more months if the committee records the reason.'),
+                ('When does the Local Committee (not the Internal Committee) receive a complaint?', 'When the workplace has no IC (for example fewer than 10 employees) or when the complaint is against the employer.'),
+                ('Write one rule of good service.', 'For example: greet every patient within 10 seconds with a smile.'),
+            ],
+            terms=[('POSH', 'Prevention of Sexual Harassment; short name for the 2013 Act.'), ('Internal Committee (IC)', 'The workplace committee that receives and inquires into harassment complaints.'), ('Respondent', 'The person a complaint is made against.')],
+        ),
+    ],
+    summary=['VTIARA\'s four values: safety first, honesty, respect, same standard in every branch.', 'Grooming and conduct are about trust and infection control, not just looks.', 'Harassment is judged by its effect on the other person; complain in writing within 3 months, earlier is better.', 'Good service is simple: greet, listen, explain, keep informed, thank.'],
+)
+
+# ---------------------------------------------------------------- MODULE 2
+MODULES[2] = dict(
+    intro="Patients remember how we made them feel more than what we said. This module teaches simple, repeatable habits for greeting, listening, explaining and handling a difficult moment, in person, on the phone and on WhatsApp.",
+    objectives=[
+        'Greet every patient within 10 seconds, with a smile and their name.',
+        'Listen actively and reply in plain words without promising results.',
+        'Handle an upset patient with Listen, Apologise, Solve, Thank.',
+        'Know when to call the nurse, doctor or manager.',
+        'Use a professional tone on phone calls and WhatsApp.',
+    ],
+    lessons=[
+        dict(
+            obj=['Greet a patient correctly every time.', 'Listen actively and respond in plain words.', 'Avoid promises and medical jargon.'],
+            blocks=[
+                ('h', 'The first 10 seconds'),
+                ('p', 'Within 10 seconds of a patient arriving, someone should acknowledge them, even if you are busy. If you are with another patient, make eye contact, smile and say "I will be with you in a moment."'),
+                ('ol', ['Look up and smile.', 'Greet: "Good morning, welcome to VTIARA."', 'Use their name if you know it: "Good morning, Mrs Rao."', 'Offer help: "How may I help you?"', 'Guide them: show where to sit, offer water if the branch provides it.']),
+                ('h', 'Active listening'),
+                ('ul', [
+                    'Face the patient and put down your phone or pen.',
+                    'Let them finish. Do not interrupt or finish their sentence.',
+                    'Nod and use short responses ("I see", "Please go on").',
+                    'Repeat back in your own words: "So you have noticed more hair fall for two months, is that right?"',
+                    'Ask one question at a time and wait for the answer.',
+                    'Notice worry. Many patients are anxious or embarrassed about their problem, so be gentle.',
+                ]),
+                ('h', 'Plain words, not jargon'),
+                ('tbl', ['Instead of', 'Say'], [
+                    ['"Alopecia"', '"hair loss"'],
+                    ['"Dermatitis"', '"a skin rash or irritation, the doctor will examine"'],
+                    ['"Consent form"', '"a form to confirm you understand and agree to the treatment"'],
+                    ['"Contraindicated"', '"not safe for you, the doctor will explain"'],
+                ]),
+                ('h', 'Never promise results'),
+                ('p', 'Results differ from person to person and only the doctor can say what is realistic. Safe phrases: "The doctor will examine you and explain the options." "Many patients see improvement, but results vary." Phrases to avoid: "100% guaranteed", "You will be cured", "No side effects at all."'),
+            ],
+            activity='Role-play in pairs (2 minutes each): one is a nervous patient arriving at reception, the other greets, listens and repeats back what they heard. Swap roles. Partner gives one compliment and one tip.',
+            check=[
+                ('How quickly should a patient be acknowledged on arrival?', 'Within 10 seconds, with a smile, their name if known, and an offer of help.'),
+                ('A patient asks "Will my hair definitely grow back?" What do you say?', 'Do not promise. Say that the doctor will examine them and explain what to expect; results vary from person to person.'),
+                ('Give a plain-word replacement for "alopecia".', 'Hair loss.'),
+            ],
+            terms=[('Active listening', 'Giving full attention and checking you understood.'), ('Jargon', 'Technical words that patients may not understand.')],
+        ),
+        dict(
+            obj=['Use Listen, Apologise, Solve, Thank to calm an upset patient.', 'Know when to escalate.', 'Keep a professional tone on phone and WhatsApp.'],
+            blocks=[
+                ('h', 'L-A-S-T: Listen, Apologise, Solve, Thank'),
+                ('tbl', ['Step', 'What to do', 'Example'], [
+                    ['Listen', 'Let them speak without interrupting. Stay calm. Do not argue.', 'Nod and let them finish.'],
+                    ['Apologise', 'Say sorry for the experience, even if it is not your fault. This is not admitting blame.', '"I am sorry you had to wait so long."'],
+                    ['Solve', 'Offer what you can do now, or get the right person.', '"I will check with the doctor and update you in 5 minutes."'],
+                    ['Thank', 'Thank them for telling you.', '"Thank you for letting us know, it helps us improve."'],
+                ]),
+                ('h', 'When to call someone'),
+                ('ul', [
+                    'Call the nurse: the patient reports pain, dizziness, bleeding, a reaction or feels unwell.',
+                    'Call the doctor: any question about treatment, side effects, results, medicines or a medical worry.',
+                    'Call the manager: complaints about price, behaviour, refunds, repeated waiting or when the patient asks for a manager.',
+                    'Call for help immediately in any emergency (see Module 6).',
+                ]),
+                ('p', 'Never guess an answer to a medical, price or policy question. "Let me find out for you" is always acceptable.'),
+                ('h', 'Phone and WhatsApp'),
+                ('ul', [
+                    'Answer within 3 rings if possible: "Good morning, VTIARA [branch], how may I help you?"',
+                    'Smile when you speak; it changes your tone.',
+                    'Speak slowly and clearly; confirm name, number, date and time by repeating them.',
+                    'Never discuss one patient\'s details with another person.',
+                    'On WhatsApp: use only the official clinic number or account, polite language, no slang, no emojis that look casual in serious matters, reply within the time the branch sets, and never send medical advice or patient photos from a personal phone.',
+                    'If a message is angry or medical, do not argue in text. Inform the manager or doctor and call the patient politely.',
+                ]),
+            ],
+            activity='Pair role-play of the four scenarios, 3 minutes each: (1) long waiting time, (2) price complaint, (3) anxious patient before a procedure, (4) wrong appointment time. Use L-A-S-T and say whom you would call.',
+            check=[
+                ('What does L-A-S-T stand for?', 'Listen, Apologise, Solve, Thank.'),
+                ('A patient on the phone asks if a cream is safe in pregnancy. Who answers?', 'The doctor. Say you will check with the doctor and call back; do not guess.'),
+                ('Why is it unsafe to send patient photos from your personal WhatsApp?', 'It breaches privacy and data protection, and photos can be forwarded or leaked. Use only approved clinic channels with consent.'),
+            ],
+            terms=[('Escalate', 'Pass the matter to the right senior person.'), ('Tone', 'The feeling in your voice or writing.')],
+        ),
+    ],
+    summary=['Greet in 10 seconds, listen fully, speak plainly, never promise results.', 'Listen, Apologise, Solve, Thank.', 'Nurse for health concerns in the room, doctor for medical questions, manager for service complaints.', 'Phone and WhatsApp: polite, clear, official channels, no patient data on personal phones.'],
+)
+
+# ---------------------------------------------------------------- MODULE 3
+MODULES[3] = dict(
+    intro="You do not need to be a doctor to be a good clinic team member, but you do need to speak about skin and hair accurately and know exactly where your role stops. This module gives you the plain-language basics and the habit of saying \"the doctor will examine you\".",
+    objectives=[
+        'Name the layers and main functions of the skin.',
+        'Describe the main skin types and why sun protection matters.',
+        'Explain the hair structure and the three phases of the hair cycle.',
+        'Say in simple words what acne, pigmentation, dandruff and hair fall are.',
+        'Know that staff never diagnose, and know when to call the doctor.',
+    ],
+    lessons=[
+        dict(
+            obj=['Name the three skin layers and say what each does.', 'List the main functions of skin.', 'Describe four skin types and the role of sun protection.'],
+            blocks=[
+                ('h', 'Three layers'),
+                ('tbl', ['Layer', 'Where', 'What it does'], [
+                    ['Epidermis', 'Outer layer', 'Waterproof barrier; makes new skin cells; contains melanin, the pigment that gives skin colour and some protection from the sun. Skin cells here are renewed roughly every month.'],
+                    ['Dermis', 'Middle layer', 'Gives strength and elasticity (collagen and elastin); holds blood vessels, nerves, sweat and oil glands and hair roots.'],
+                    ['Hypodermis', 'Deepest layer', 'Fat and connective tissue; cushions, stores energy and insulates.'],
+                ]),
+                ('h', 'What skin does'),
+                ('ul', ['Protects against germs, water loss, injury and sunlight.', 'Controls body temperature through sweat and blood flow.', 'Senses touch, heat, cold and pain.', 'Makes vitamin D with sunlight.']),
+                ('h', 'Skin types'),
+                ('tbl', ['Type', 'Typical signs'], [
+                    ['Oily', 'Shiny, larger-looking pores, more prone to breakouts'],
+                    ['Dry', 'Tight, rough, flaky, may feel itchy'],
+                    ['Combination', 'Oily in the T-zone (forehead, nose, chin), normal or dry on cheeks'],
+                    ['Sensitive', 'Reacts easily with redness, stinging or itching to products or weather'],
+                ]),
+                ('p', 'A person\'s skin type can change with age, season and health. The doctor decides the plan; staff should never label a patient\'s skin type as a medical conclusion.'),
+                ('h', 'Why sun protection matters'),
+                ('p', 'Ultraviolet (UV) light from the sun can cause tanning, darker patches, early ageing and increases the risk of skin damage over time. Doctors commonly advise sun protection every day, which usually means a sunscreen suitable for the patient plus shade and clothing. Which product to use is the doctor\'s advice, not ours.'),
+            ],
+            activity='Label the skin diagram (epidermis, dermis, hypodermis, hair follicle, oil gland, sweat gland) and say one function of each layer to your partner.',
+            check=[
+                ('Which layer contains melanin?', 'The epidermis.'),
+                ('Which layer holds the hair roots and oil glands?', 'The dermis.'),
+                ('A patient asks "Is my skin oily or sensitive?" What should staff say?', 'Staff can describe general types, but the doctor will examine the skin and tell them the right plan.'),
+            ],
+            terms=[('Melanin', 'Natural pigment that gives colour to skin and hair.'), ('Collagen', 'A protein that gives skin strength.'), ('UV', 'Ultraviolet light from the sun.')],
+        ),
+        dict(
+            obj=['Name the parts of a hair strand and follicle.', 'Explain the three phases of the hair growth cycle.', 'State what normal hair shedding is.'],
+            blocks=[
+                ('h', 'Structure'),
+                ('ul', [
+                    'Follicle: the small pocket in the skin where each hair grows. It sits in the dermis.',
+                    'Hair bulb and root: the base of the hair where growth happens.',
+                    'Shaft: the visible part of the hair above the skin.',
+                    'Oil gland (sebaceous gland): attached to the follicle and produces oil (sebum) that keeps hair and scalp supple.',
+                    'Each hair is mainly made of a strong protein called keratin.',
+                ]),
+                ('h', 'The hair growth cycle'),
+                ('tbl', ['Phase', 'Name', 'What happens'], [
+                    ['Growing', 'Anagen', 'The hair is actively growing. This is the longest phase and lasts years on the scalp. Most scalp hairs are in this phase.'],
+                    ['Transition', 'Catagen', 'Growth stops and the follicle shrinks. Short phase.'],
+                    ['Resting', 'Telogen', 'The hair rests, then sheds, and a new hair starts to grow from the same follicle.'],
+                ]),
+                ('h', 'What is normal'),
+                ('ul', [
+                    'Losing about 50 to 100 hairs a day is normal.',
+                    'Scalp hair grows slowly, about 1 cm per month.',
+                    'Shedding can rise for a few months after fever, illness, childbirth, major stress or crash dieting. The doctor will decide if a patient needs tests or treatment.',
+                    'Noticeably thinner hair, a widening parting, bald patches or a receding hairline should be seen by the doctor.',
+                ]),
+            ],
+            activity='Draw the hair cycle as a circle with the three phases and write one sentence under each. Then do the myth-or-fact quiz in the next lesson.',
+            check=[
+                ('Name the three phases of the hair cycle.', 'Anagen (growing), catagen (transition), telogen (resting).'),
+                ('How many hairs a day is normal to lose?', 'About 50 to 100.'),
+                ('A patient says "I lost 70 hairs today, am I going bald?" What do you say?', 'Reassure gently that some daily shedding is normal, but the doctor can examine them if they are worried. Do not diagnose.'),
+            ],
+            terms=[('Follicle', 'The pocket in the skin from which a hair grows.'), ('Keratin', 'The protein hair is made of.'), ('Shedding', 'Normal loss of resting hairs.')],
+        ),
+        dict(
+            obj=['Describe acne, pigmentation, dandruff and hair fall in plain words.', 'Separate myths from facts.', 'Know exactly what staff can and cannot say.'],
+            blocks=[
+                ('h', 'Common concerns in plain words'),
+                ('tbl', ['Concern', 'What it is, simply', 'What staff say'], [
+                    ['Acne', 'Blocked pores and inflamed pimples, often on the face, chest or back. It has several causes.', '"The doctor will examine your skin and suggest what is right for you."'],
+                    ['Pigmentation', 'Darker patches or uneven skin colour, often linked to sun, hormones or skin injury.', '"The doctor will find out what kind it is, as treatment differs."'],
+                    ['Dandruff', 'Flaking of the scalp skin, sometimes with itching.', '"The doctor can tell if it is simple dandruff or something else."'],
+                    ['Hair fall', 'More hair shedding or thinning than usual, with many possible causes.', '"The doctor will examine and explain what is happening."'],
+                ]),
+                ('h', 'Our limits'),
+                ('ul', [
+                    'Staff never diagnose, never name a condition for a patient and never suggest or change medicines.',
+                    'Do not compare one patient\'s case with another\'s.',
+                    'Do not say "it is nothing serious" or "it is serious". The doctor decides.',
+                    'Always say: "The doctor will examine you."',
+                ]),
+                ('h', 'Call the doctor or nurse quickly if a patient reports'),
+                ('ul', ['A rapidly spreading rash, swelling of lips or face, or difficulty breathing (emergency: see Module 6).', 'A wound that bleeds, oozes or looks infected.', 'A mole or patch that is changing in size, shape or colour, or that bleeds.', 'Severe pain, fever with a skin problem, or a reaction after a treatment or product.']),
+                ('h', 'Myth or fact'),
+                ('tbl', ['Statement', 'Answer'], [
+                    ['Washing hair daily causes hair loss.', 'Myth. Normal washing does not cause hair loss.'],
+                    ['Cutting hair makes it grow faster.', 'Myth. Growth starts at the root under the skin.'],
+                    ['Squeezing pimples makes them go faster.', 'Myth. It can cause marks and scars.'],
+                    ['Sunscreen is only needed on beach holidays.', 'Myth. UV reaches skin on cloudy and ordinary days too.'],
+                    ['Losing 50 to 100 hairs a day is normal.', 'Fact.'],
+                ]),
+            ],
+            activity='Play myth-or-fact in two teams (10 statements read by the trainer). Then write one sentence you will say to a patient who asks "Is this serious?"',
+            check=[
+                ('Can a nurse tell a patient "this is eczema" after looking at a rash?', 'No. Only the doctor diagnoses. Say "the doctor will examine you."'),
+                ('True or false: squeezing pimples is a safe way to clear them.', 'False. It can cause marks and scars.'),
+                ('Give two situations where staff must call the doctor or nurse quickly.', 'For example swelling of lips or face with breathing difficulty; a bleeding or changing mole; a spreading rash; severe pain or a reaction after treatment.'),
+            ],
+            terms=[('Diagnosis', 'Naming a medical condition; only the doctor does this.'), ('Pigmentation', 'Colour of the skin; also used for dark patches.')],
+        ),
+    ],
+    summary=['Skin has three layers: epidermis, dermis, hypodermis. Hair grows in three phases: anagen, catagen, telogen.', 'Losing 50 to 100 hairs a day is normal.', 'Know the plain meaning of acne, pigmentation, dandruff and hair fall.', 'Staff never diagnose, prescribe or promise. They say "the doctor will examine you."'],
+)
+
+# ---------------------------------------------------------------- MODULE 4
+MODULES[4] = dict(
+    intro="This is the most important safety module. Clean hands, correct use of gloves and masks, safe handling of needles and the right waste bin protect patients and you. Most of this module is practised, not just read.",
+    objectives=[
+        'Explain how infection spreads and the chain of infection.',
+        'Apply standard precautions with every patient.',
+        'Clean your hands at the 5 moments, using the correct method and time.',
+        'Put on and remove gloves, mask, apron and eye protection in the right order.',
+        'Tell clean, disinfect and sterilise apart.',
+        'Handle sharps safely, respond to a needle-stick and sort waste into the correct colour bin.',
+    ],
+    lessons=[
+        dict(
+            obj=['Explain the chain of infection.', 'State what standard precautions are.'],
+            blocks=[
+                ('h', 'How infection spreads'),
+                ('p', 'Infection needs a chain. If we break any link, the infection stops.'),
+                ('ol', [
+                    'Germ (bacteria, virus, fungus).',
+                    'A place where germs live and grow (a person, equipment, surfaces).',
+                    'A way out (blood, wounds, coughs).',
+                    'A way of spreading (hands, equipment, droplets, air).',
+                    'A way in (cuts, needle sticks, eyes, nose, mouth).',
+                    'A person who can catch it.',
+                ]),
+                ('p', 'In a clinic, the most common way of spreading germs is through unclean hands. Hand hygiene is the single most effective step.'),
+                ('h', 'Standard precautions: for every patient, every time'),
+                ('p', 'We cannot tell by looking who carries an infection, so we treat everyone the same way:'),
+                ('ul', [
+                    'Hand hygiene at the 5 moments.',
+                    'Gloves, mask, apron or eye protection when there is a risk of touching blood, body fluid, broken skin or splashes.',
+                    'Safe handling of sharps and no recapping of needles.',
+                    'Clean and disinfect surfaces and equipment between patients.',
+                    'Safe waste segregation.',
+                    'Cough etiquette: cover your mouth with your elbow or a tissue, then clean your hands.',
+                    'Stay at home if you are unwell with fever, vomiting or diarrhoea, or a skin infection, and inform your manager.',
+                    'Keep your own cuts covered with a waterproof dressing.',
+                ]),
+            ],
+            activity='Draw the chain of infection for a real example, such as a treatment couch used for two patients, and mark where each precaution breaks the chain.',
+            check=[
+                ('What is the most common way germs spread in a clinic?', 'Through unclean hands.'),
+                ('Why do we use the same precautions for every patient?', 'Because we cannot tell who carries an infection just by looking, so everyone is treated as potentially infectious.'),
+            ],
+            terms=[('Standard precautions', 'Basic infection-control steps used for all patients.'), ('Pathogen', 'A germ that can cause disease.')],
+        ),
+        dict(
+            obj=['Name the 5 moments for hand hygiene.', 'Choose between hand rub and soap and water.', 'Follow the correct steps and timing.'],
+            blocks=[
+                ('h', 'The 5 moments (WHO)'),
+                ('ol', [
+                    'Before touching a patient.',
+                    'Before a clean or aseptic task (for example, before preparing a procedure site or handling a clean tray).',
+                    'After body-fluid exposure risk (blood, fluid, broken skin, after removing gloves).',
+                    'After touching a patient.',
+                    'After touching patient surroundings (couch, trolley, equipment, chart).',
+                ]),
+                ('h', 'Hand rub or soap and water?'),
+                ('tbl', ['Method', 'When', 'How long'], [
+                    ['Alcohol-based hand rub', 'Hands are not visibly dirty', '20 to 30 seconds, rub until completely dry'],
+                    ['Soap and running water', 'Hands are visibly dirty or soiled with blood or body fluid; after using the toilet; before eating', '40 to 60 seconds'],
+                ]),
+                ('h', 'Steps (both methods use the same movements)'),
+                ('ol', [
+                    'Remove watch and bracelets, and push sleeves up.',
+                    'Palm to palm.',
+                    'Right palm over the back of the left hand and the reverse.',
+                    'Palm to palm with fingers interlaced.',
+                    'Backs of fingers to opposing palms with fingers interlocked.',
+                    'Rotational rubbing of each thumb.',
+                    'Rotational rubbing of fingertips in the opposite palm.',
+                    'Wrists too. Rinse and dry with a clean single-use towel if using water, then use the towel to close the tap.',
+                ]),
+                ('dd',
+                 ['Keep nails short', 'Cover cuts with waterproof dressing', 'Use enough product to cover all hand surfaces', 'Clean hands again if you touch your hair, face or phone'],
+                 ['Wear rings, watches or bracelets in clinical areas', 'Use the same gloves for two patients', 'Rely on gloves instead of cleaning hands; clean hands before wearing and after removing gloves', 'Rub hands only for 5 seconds']),
+            ],
+            activity='Hand hygiene practical: each learner performs the full sequence while the trainer times it and ticks the checklist. This same skill is signed off in Module 7.',
+            check=[
+                ('How long should an alcohol hand rub take?', '20 to 30 seconds, until hands are dry.'),
+                ('When must you wash with soap and water instead of using hand rub?', 'When hands are visibly dirty or soiled with blood or body fluid. Wash for 40 to 60 seconds.'),
+                ('Name all 5 moments.', 'Before touching a patient; before a clean or aseptic task; after body-fluid exposure risk; after touching a patient; after touching patient surroundings.'),
+            ],
+            terms=[('Aseptic', 'Free of germs; a procedure done so that germs do not enter.'), ('Hand rub', 'Alcohol-based gel or liquid used without water.')],
+        ),
+        dict(
+            obj=['Choose the right PPE for the task.', 'Put on and remove PPE in the correct order.', 'Explain clean, disinfect and sterilise.'],
+            blocks=[
+                ('h', 'Personal protective equipment (PPE)'),
+                ('tbl', ['Item', 'Protects against', 'Use when'], [
+                    ['Gloves', 'Contact with blood, body fluid, broken skin, chemicals', 'Touching broken skin or body fluids, doing procedures. Change between patients. Never wash and reuse single-use gloves.'],
+                    ['Mask', 'Droplets and splashes to nose and mouth; protects the patient too', 'Procedures, when you or the patient have respiratory symptoms, as per branch rule'],
+                    ['Apron / gown', 'Splashes onto clothes and skin', 'When splashes are possible'],
+                    ['Eye protection (goggles / face shield)', 'Splashes into the eyes', 'Procedures where splashing is possible'],
+                ]),
+                ('h', 'Putting on (donning)'),
+                ('ol', ['Clean your hands.', 'Apron or gown.', 'Mask (fit over nose and mouth, mould the nose piece).', 'Eye protection if needed.', 'Gloves last, pulled over the cuffs.']),
+                ('h', 'Taking off (doffing): gloves come off first'),
+                ('ol', [
+                    'Remove gloves first: pinch the outside of one glove at the wrist, peel it off inside out; hold it in the other gloved hand; slide a clean finger under the other glove and peel it off over the first. Put both in the correct waste bin.',
+                    'Clean your hands.',
+                    'Remove the apron, rolling it away from the body so the dirty side is inside.',
+                    'Remove eye protection by the strap or arms, not the front.',
+                    'Remove the mask by the ties or ear loops, not the front.',
+                    'Clean your hands again.',
+                ]),
+                ('h', 'Clean, disinfect, sterilise'),
+                ('tbl', ['Term', 'Meaning', 'Example'], [
+                    ['Clean', 'Remove dirt and visible soil with detergent and water', 'Wiping the couch and trolley'],
+                    ['Disinfect', 'Kill most germs on surfaces or equipment using a chemical, after cleaning', 'Disinfecting surfaces between patients'],
+                    ['Sterilise', 'Destroy all germs, including hard-to-kill spores, usually in an autoclave', 'Reusable instruments entering skin or sterile areas'],
+                ]),
+                ('p', f'Cleaning always comes before disinfecting, because dirt protects germs. {CONFIRM} the disinfectants, dilutions and contact times used in your branch and where the sterilisation process is done.'),
+            ],
+            activity='PPE sequence practical in pairs: put on, simulate a procedure, remove in the correct order. The partner uses the sequence list to check and corrects mistakes.',
+            check=[
+                ('Which PPE item is removed first?', 'Gloves.'),
+                ('What is the difference between disinfecting and sterilising?', 'Disinfecting kills most germs on surfaces or equipment; sterilising destroys all germs, including spores.'),
+                ('Why must you clean before you disinfect?', 'Dirt and body fluid protect germs and reduce how well disinfectants work.'),
+            ],
+            terms=[('PPE', 'Personal protective equipment.'), ('Autoclave', 'A machine that sterilises with pressurised steam.'), ('Contact time', 'How long a disinfectant must stay wet on a surface to work.')],
+        ),
+        dict(
+            obj=['Handle and dispose of sharps safely.', 'Respond correctly to a needle-stick injury.', 'Sort waste into the correct colour bin and deal with a small spill.'],
+            blocks=[
+                ('h', 'Safe handling of sharps'),
+                ('ul', [
+                    'Never recap, bend, break or cut used needles.',
+                    'Dispose of the sharp yourself, immediately after use, into the sharps container at the point of use. Never hand over an open needle or leave it for someone else.',
+                    'Sharps containers must be puncture-proof, within reach and never overfilled; close and replace them when about three-quarters full.',
+                    'Never put your hand into a sharps container or push sharps down.',
+                    'Make sure the patient is still and in a safe position before using a needle or blade.',
+                    'Report any damaged container or missing sharps immediately.',
+                ]),
+                ('h', 'If you have a needle-stick or splash: act at once'),
+                ('ol', [
+                    'Stop what you are doing, if it is safe to do so.',
+                    'Needle-stick or cut: let it bleed gently under running water. Do not squeeze hard, rub or suck the wound.',
+                    'Wash with soap and running water. Do not scrub, and do not use bleach, alcohol or antiseptic washes.',
+                    'Splash in the eyes or mouth: rinse thoroughly with plenty of clean water (or saline for the eyes) for several minutes. Do not use soap or disinfectant in the eyes or mouth.',
+                    'Splash on unbroken skin: wash with soap and water.',
+                    'Tell your supervisor immediately and go to the doctor identified by the branch. Treatment to prevent infection after exposure works best when started as early as possible, within hours, so do not wait.',
+                    'Complete the incident report. Never hide a needle-stick; reporting protects you.',
+                ]),
+                ('p', f'{CONFIRM}: who to report to at your branch, which doctor assesses exposures, and where the incident form is kept. Ask the clinic about hepatitis B vaccination for staff.'),
+                ('h', 'Biomedical waste colour bins'),
+                ('p', 'Under India\'s Bio-Medical Waste Management Rules, 2016 (as amended), clinical waste is separated at the place where it is produced into four colour categories. General (non-clinical) waste goes in a separate bin, usually black.'),
+                ('tbl', ['Colour / container', 'Examples of waste', 'Remember'], [
+                    ['Yellow bag', 'Soiled waste such as blood-stained cotton, gauze, dressings; human tissue; expired or discarded medicines; chemical waste', 'Infectious waste that is destroyed (for example by incineration)'],
+                    ['Red bag', 'Contaminated plastic items: tubing, bottles, IV sets, catheters, urine bags, syringes without needles, gloves', 'Contaminated plastics that can be recycled after treatment'],
+                    ['White translucent, puncture-proof container', 'Needles, scalpel blades, other metal sharps', 'Sharps only. Never overfill.'],
+                    ['Blue cardboard box with blue marking', 'Broken or discarded glass (vials, ampoules); metallic body implants', 'Glassware'],
+                    ['Black bag', 'General waste: paper, packaging, food waste', 'No clinical waste'],
+                ]),
+                ('p', f'The bin set-up and bag types can differ by branch and by the local pollution control board\'s authorisation. {CONFIRM} the bins in your branch and the daily waste handover routine.'),
+                ('h', 'Small spills of blood or body fluid'),
+                ('ol', ['Wear gloves and an apron.', 'Cover the spill with absorbent paper or cloth.', 'Pour a disinfectant approved by the branch over it and leave for the stated contact time.', 'Pick up with the paper, put it in the yellow bag, then clean the area with detergent and water.', 'Remove PPE, clean your hands and tell your supervisor.']),
+            ],
+            activity='Waste-sorting game: the trainer shows 15 items (used cotton, glove, needle, empty ampoule, wrapper, expired cream, IV tubing...). Teams place each item in the right bin; the team with the most correct wins.',
+            check=[
+                ('Why must you never recap a used needle?', 'Recapping is a leading cause of needle-stick injury. Dispose of the sharp directly in the sharps container.'),
+                ('What are the first-aid steps after a needle-stick injury?', 'Let it bleed gently, wash with soap and running water without scrubbing, do not suck, squeeze hard or use bleach or antiseptics, report immediately and see the doctor without delay.'),
+                ('Which bin for a used scalpel blade? For blood-stained cotton? For a broken ampoule?', 'White puncture-proof container; yellow bag; blue cardboard glass box.'),
+            ],
+            terms=[('Sharps', 'Needles, blades and anything that can cut or puncture skin.'), ('Segregation', 'Separating waste into the right category at the place where it is produced.'), ('Exposure', 'Contact of blood or body fluid with broken skin, eyes or mouth.')],
+        ),
+    ],
+    summary=['Break the chain of infection; clean hands are the best tool.', 'Hand rub 20 to 30 seconds; soap and water 40 to 60 seconds when visibly dirty. Use the 5 moments.', 'Gloves on last, off first. Clean, then disinfect; sterilise reusable instruments that enter skin.', 'Never recap needles. After a needle-stick: bleed gently, wash, report, see the doctor at once.', 'Yellow, red, white, blue and black have different jobs; sort at the point of use.'],
+)
+
+# ---------------------------------------------------------------- MODULE 5
+MODULES[5] = dict(
+    intro="Patients share very personal information and allow us to treat their bodies. Consent and privacy are how we honour that trust. They are also legal duties.",
+    objectives=[
+        'Explain informed consent and why it can be withdrawn.',
+        'Make sure consent forms are complete before a procedure starts.',
+        'Handle photos, minors and records correctly.',
+        'Share patient information only with the right people, in the right way.',
+        'Know the basic ideas of the Digital Personal Data Protection Act, 2023.',
+    ],
+    lessons=[
+        dict(
+            obj=['Define informed consent.', 'Know who obtains consent and what staff must check.', 'Handle photos and minors correctly.'],
+            blocks=[
+                ('h', 'What consent means'),
+                ('p', 'Consent is the patient\'s clear agreement to a procedure or action, given freely, after they understand what it is, why it is being done, the possible risks and benefits, and the alternatives.'),
+                ('ul', [
+                    'Informed: the doctor or trained clinical team member explains in language the patient understands. Non-clinical staff do not explain risks or promise outcomes.',
+                    'Voluntary: no pressure, no rush, no "everyone does it".',
+                    'Written for procedures: the patient (or guardian) signs and dates the clinic\'s form. Verbal agreement alone is not enough for procedures.',
+                    'Can be withdrawn: the patient may change their mind at any time, even after signing, and must be treated respectfully.',
+                    'Specific: consent for one procedure is not consent for another.',
+                ]),
+                ('h', 'What staff check before a procedure'),
+                ('ol', [
+                    'The correct patient (name and details match).',
+                    'The correct procedure is on the form.',
+                    'The form is signed and dated by the patient (or guardian) and the doctor or clinician.',
+                    'The patient has no unanswered questions. If they do, stop and call the doctor.',
+                    'The patient is comfortable and has not changed their mind.',
+                ]),
+                ('p', 'If any of these is not clear, do not start. Call the doctor.'),
+                ('h', 'Photographs'),
+                ('ul', [
+                    'Clinical photographs (before and after) need separate written consent that says why the photo is taken and how it will be used.',
+                    'Use of photos for marketing or social media needs another, specific written consent, and the clinic\'s approval.',
+                    'Use only the clinic\'s device or approved system, never a personal phone.',
+                    'A patient can say no without any effect on their treatment.',
+                ]),
+                ('h', 'Minors and those who cannot consent'),
+                ('p', 'A person below 18 years is a minor. A parent or legal guardian must give consent, and the guardian\'s identity is recorded. The child should still be spoken to kindly and told what will happen in simple words. If a patient is unable to understand or decide, call the doctor.'),
+            ],
+            activity='Mini-check: look at a blank consent form and list what must be filled before a procedure begins. Then act out a patient saying "I have changed my mind" and a staff member responding correctly.',
+            check=[
+                ('Is a patient\'s verbal "OK" enough for a procedure?', 'No. Procedures need written, informed consent. If in doubt, call the doctor.'),
+                ('A patient wants to withdraw after signing. What happens?', 'We stop, respect their decision, inform the doctor and record it. They can change their mind at any time.'),
+                ('A 15-year-old comes alone for a cosmetic procedure. What do you do?', 'Do not proceed. A parent or legal guardian must give consent. Call the doctor or manager.'),
+            ],
+            terms=[('Informed consent', 'Agreement given after understanding the procedure, risks and alternatives.'), ('Guardian', 'A parent or person legally responsible for a minor.'), ('Withdraw', 'To take back consent.')],
+        ),
+        dict(
+            obj=['Explain what confidential patient information is.', 'Share information only with the right people.', 'Describe the core ideas of the DPDP Act, 2023.', 'Respond to common privacy situations.'],
+            blocks=[
+                ('h', 'What is confidential'),
+                ('p', 'Everything about a patient is confidential: that they are a patient, what they came for, their records, test reports, photos, phone number, address, payment details and anything they tell us. A patient\'s name or photo alone can reveal sensitive health information.'),
+                ('h', 'Golden rules'),
+                ('dd',
+                 ['Share patient information only with the treating team, on a need-to-know basis', 'Confirm identity before giving any information over the phone', 'Keep files, screens and reports out of public view', 'Log out of systems when you leave a computer', 'Report lost files, wrong sends or suspected leaks to your manager immediately'],
+                 ['Discuss patients in corridors, lifts, canteens or on social media', 'Put patient information or photos in personal phones or WhatsApp groups', 'Give information to relatives or friends without the patient\'s permission', 'Share your password or leave records unattended', 'Look at records you do not need for your work']),
+                ('h', 'The Digital Personal Data Protection Act, 2023 (DPDP Act)'),
+                ('p', 'India\'s DPDP Act sets the legal rules for handling digital personal data. For a clinic, the core ideas are:'),
+                ('ul', [
+                    'Consent and notice: tell people clearly what data is collected and why, and get their consent.',
+                    'Purpose limitation: use data only for the purpose it was collected for.',
+                    'Collect only what you need (data minimisation) and keep it accurate.',
+                    'Keep it safe with reasonable security safeguards, and delete it when it is no longer needed.',
+                    'People have rights: to access information about their data, correct it, request erasure and make a complaint.',
+                    'Data breaches must be dealt with and reported as the law and the clinic\'s policy require.',
+                ]),
+                ('p', f'The Act is supported by detailed Rules. {CONFIRM} the clinic\'s privacy policy, who the data protection contact is and the procedure for reporting a breach. Do not decide this on your own.'),
+                ('h', 'Case studies to discuss'),
+                ('ol', [
+                    'A man calls: "I am Mrs Sharma\'s husband. Please send me her report on WhatsApp." What do you do?',
+                    'The marketing team asks for a patient\'s before-and-after photo for Instagram. There is only a treatment consent form. What do you do?',
+                    'You find a patient file left on the waiting room table. What do you do?',
+                ]),
+                ('box', 'Suggested approach', 'Case 1: Politely say you cannot share details without the patient\'s permission, offer to pass the message to the patient and tell the manager. Case 2: Do not share; separate written photo consent and approval are needed. Case 3: Take it to the manager at once and report it as a privacy incident.'),
+            ],
+            activity='Discuss the 3 case studies in small groups and agree on one action and one sentence you would say to the person in each case.',
+            check=[
+                ('A caller says he is a patient\'s brother and asks for the appointment date. What do you do?', 'Do not give it. Without the patient\'s permission, offer to take a message and pass it to the patient.'),
+                ('Name two DPDP ideas that apply to a clinic.', 'For example: collect only the data you need; use it only for the stated purpose; keep it safe; people can access and correct their data.'),
+                ('Can you forward a patient\'s report to a colleague on WhatsApp to ask their opinion?', 'No. Use only approved clinic channels and share only with the treating team on a need-to-know basis.'),
+            ],
+            terms=[('Confidentiality', 'Keeping patient information private.'), ('Data breach', 'Loss, leak or unauthorised access to personal data.'), ('Need-to-know', 'Sharing only what the person needs for their job.')],
+        ),
+    ],
+    summary=['Consent is informed, voluntary, specific, written for procedures and can be withdrawn at any time.', 'Photos need separate consent; minors need a guardian.', 'Patient information is shared only with the treating team, only through approved channels.', 'DPDP Act 2023: clear purpose, only what is needed, keep it safe, respect people\'s rights.'],
+)
+
+# ---------------------------------------------------------------- MODULE 6
+MODULES[6] = dict(
+    intro="Emergencies are rare, but you must be ready. This module teaches you where things are and the safe, simple first actions in a fainting spell, an allergic reaction and a fire. You are not expected to treat; you are expected to get help fast and keep people safe.",
+    objectives=[
+        'Locate exits, assembly point, alarm and extinguishers in your branch.',
+        'Apply the rule: call for help first, then act within your training.',
+        'Recognise a fainting episode and an allergic reaction and take the first actions.',
+        'Respond to a fire using RACE.',
+    ],
+    lessons=[
+        dict(
+            obj=['Know the safety layout of your branch.', 'Follow the call-for-help-first rule.', 'Handle fainting, allergic reaction and fire.'],
+            blocks=[
+                ('h', 'Know your branch'),
+                ('p', f'{CONFIRM} and walk you through the following. Write them down: exits, assembly point, fire alarm and where to press it, extinguisher locations and types, first-aid box, emergency medicines and who may use them, emergency phone numbers.'),
+                ('tbl', ['Item', 'In my branch'], [['Nearest exit from my work area', ''], ['Second exit', ''], ['Assembly point outside', ''], ['Fire alarm / call point', ''], ['Extinguishers', ''], ['First-aid box', ''], ['Doctor on duty / emergency lead', '']]),
+                ('p', 'Emergency numbers in India: 112 (unified emergency), 108 (ambulance), 101 (fire). Your branch may have additional numbers; the trainer will confirm.'),
+                ('h', 'The golden rule'),
+                ('p', 'In any emergency: call for help first, then act within your training. Shout or use the emergency call so the doctor or emergency lead comes. Do not leave the person alone. Do not give medicines or food unless a doctor instructs you.'),
+                ('h', 'Fainting'),
+                ('p', 'Signs: pale, sweaty, dizzy, blurred vision, the person slumps or collapses and may be briefly unresponsive.'),
+                ('ol', [
+                    'Call for help; do not leave them.',
+                    'Make them safe: help them lie down on their back. If they are falling, guide them gently to the floor.',
+                    'Raise their legs a little if there is no injury.',
+                    'Loosen tight clothing, give fresh air and keep the crowd away.',
+                    'Check they are breathing. If they are not breathing or do not wake within a minute or so, tell the doctor immediately and call 108.',
+                    'Do not give food or water until they are fully awake and the doctor allows it; then help them sit up slowly.',
+                    'Record what happened and inform the doctor.',
+                ]),
+                ('h', 'Allergic reaction'),
+                ('p', 'Mild signs: itching, rash or hives, redness, mild swelling. Serious signs (an emergency): swelling of lips, tongue or face, difficulty breathing or noisy breathing, wheeze, dizziness or fainting, vomiting, a fast heartbeat.'),
+                ('ol', [
+                    'Stop the cause if known (stop the product or procedure).',
+                    'Call the doctor and nurse at once. Do not wait to see if it settles.',
+                    'Keep the patient calm and in a comfortable position, usually lying down with legs raised, or sitting up if breathing is difficult.',
+                    'Stay with them and note the time, what happened and symptoms.',
+                    'For breathing difficulty or swelling of the face and tongue, call 108 immediately. Only the doctor decides on emergency medicines.',
+                ]),
+                ('h', 'Fire: RACE'),
+                ('tbl', ['Letter', 'Action'], [
+                    ['R, Rescue', 'Move anyone in immediate danger out of the area, only if it is safe for you.'],
+                    ['A, Alarm', 'Raise the alarm, shout "Fire!" and call 101 / 112.'],
+                    ['C, Contain', 'Close doors and windows to slow the fire and smoke. Switch off equipment only if safe.'],
+                    ['E, Evacuate or Extinguish', 'Evacuate patients and staff by the nearest safe exit to the assembly point. Extinguish only a very small fire and only if trained, with a clear exit behind you.'],
+                ]),
+                ('ul', [
+                    'Extinguisher use (PASS): Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side.',
+                    'Never use lifts in a fire. Stay low under smoke. Feel doors with the back of your hand before opening.',
+                    'Never go back inside for belongings. At the assembly point, count and report who is missing.',
+                    'Never fight a fire that is growing or between you and the exit.',
+                ]),
+            ],
+            activity='Branch walk-through: the trainer takes the group to every item in the table above. Then a mock fainting drill in groups of four with roles (patient, first responder, caller, observer); rotate roles and debrief.',
+            check=[
+                ('What is the first thing you do in any emergency?', 'Call for help first, then act within your training.'),
+                ('A patient faints during a treatment. Give three first actions.', 'Call for help and stay with them; help them lie down and raise their legs; loosen tight clothing and check breathing; no food or water until fully awake.'),
+                ('What does RACE stand for?', 'Rescue, Alarm, Contain, Evacuate or Extinguish.'),
+                ('Which signs of an allergic reaction need immediate emergency help?', 'Swelling of the lips, tongue or face, difficulty breathing, dizziness or fainting.'),
+            ],
+            terms=[('Assembly point', 'A safe place outside where everyone gathers after evacuation.'), ('Evacuate', 'Move people out of danger.'), ('First responder', 'The first trained person to help in an emergency.')],
+        ),
+    ],
+    summary=['Know your branch: exits, assembly point, alarm, extinguishers, emergency numbers.', 'Call for help first; stay with the person; act only within your training.', 'Fainting: lie down, legs up, airway and breathing check, no food or water until fully awake.', 'Allergic reaction: swelling or breathing trouble is an emergency; call the doctor and 108.', 'Fire: RACE, never use lifts, leave and gather at the assembly point.'],
+)
+
+# ---------------------------------------------------------------- MODULE 7
+REVISION_BANK = [
+    ('Module 1', 'Name the four VTIARA values.', 'Safety first, honesty, respect, same standard in every branch.'),
+    ('Module 1', 'Within what period should a POSH complaint normally be made?', 'Within 3 months of the incident, extendable by up to 3 months if the reasons are recorded.'),
+    ('Module 2', 'What does L-A-S-T stand for?', 'Listen, Apologise, Solve, Thank.'),
+    ('Module 2', 'What should you say when a patient asks "Will it work for sure?"', 'Do not promise. The doctor will examine and explain; results vary.'),
+    ('Module 3', 'Name the three phases of the hair cycle.', 'Anagen, catagen, telogen.'),
+    ('Module 3', 'Can staff diagnose a rash?', 'No. Only the doctor does; say "the doctor will examine you."'),
+    ('Module 4', 'How long is an alcohol hand rub?', '20 to 30 seconds, until dry.'),
+    ('Module 4', 'Which PPE comes off first?', 'Gloves.'),
+    ('Module 4', 'First aid after a needle-stick?', 'Let it bleed gently, wash with soap and running water, do not scrub or suck, report and see the doctor at once.'),
+    ('Module 4', 'Which bin for a used needle?', 'White translucent puncture-proof container.'),
+    ('Module 5', 'Can consent be withdrawn?', 'Yes, at any time.'),
+    ('Module 5', 'Who gives consent for a minor?', 'A parent or legal guardian.'),
+    ('Module 6', 'What does RACE stand for?', 'Rescue, Alarm, Contain, Evacuate or Extinguish.'),
+    ('Module 6', 'What is the golden rule in an emergency?', 'Call for help first, then act within your training.'),
+]

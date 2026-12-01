@@ -2,6 +2,8 @@
 """Build one study-notes PDF per Common Core module from src/data/content.json (the programme content).
 Needs Python playwright + Chrome. Output: public/resources/common-core/*.pdf and /tmp/handouts.json (module -> file)."""
 import json, re, html, base64, sys
+sys.path.insert(0, ROOT_DIR := __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from syllabus_data import MODULES as SYL, REVISION_BANK
 from playwright.sync_api import sync_playwright
 ROOT = '/home/claude/vtiara-academy/'
 OUT = ROOT + 'public/resources/common-core/'
@@ -20,7 +22,7 @@ def points(tr):
     return out
 
 CSS = """
-@page { size: A4; margin: 0 }
+@page { size: A4; margin: 16mm 18mm 20mm 18mm }
 * { box-sizing: border-box }
 body { font-family: 'Inter', Arial, sans-serif; color: #0D2137; font-size: 11pt; line-height: 1.55; margin: 0 }
 .top { background: #0D2137; height: 8px } .gold { background: #C9A227; height: 3px }
@@ -33,15 +35,15 @@ h1 { margin: 0 0 8px; font-size: 24pt; line-height: 1.2; color: #0D2137 }
 .chip { background: #EEF2F6; border-radius: 99px; padding: 3px 12px; font-size: 9pt; font-weight: 600; color: #3b4f63 }
 .outcome { border-left: 4px solid #C9A227; background: #FBF7E8; padding: 12px 16px; border-radius: 0 12px 12px 0; margin: 0 0 18px; break-inside: avoid }
 .outcome b { display: block; font-size: 8.5pt; letter-spacing: 1.6px; text-transform: uppercase; color: #8a6d0b; margin-bottom: 3px }
-.lesson { border: 1px solid #E3E9EF; border-radius: 14px; padding: 14px 18px 8px; margin: 0 0 14px; break-inside: avoid }
+.lesson { border-top: 2px solid #0D2137; padding: 10px 0 4px; margin: 22px 0 14px } .lesson.short { border: 1px solid #E3E9EF; border-radius: 14px; padding: 14px 18px 8px; break-inside: avoid; margin: 0 0 14px }
 .lesson h2 { margin: 0 0 6px; font-size: 13.5pt; color: #0D2137; display: flex; gap: 10px; align-items: baseline }
 .lesson h2 span.n { background: #0D2137; color: #fff; border-radius: 99px; font-size: 9pt; padding: 1px 9px; font-weight: 700 }
 .lesson .min { margin-left: auto; font-size: 9pt; color: #6b7c8d; font-weight: 500 }
 ul { margin: 4px 0 8px 0; padding-left: 20px } li { margin: 4px 0 }
 li::marker { color: #1F7A99 }
 .practice { background: #E8F3F7; border-radius: 10px; padding: 8px 14px; margin: 6px 0 10px; font-size: 10.2pt }
-.practice b { color: #1F7A99; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 1.2px }
-h3 { font-size: 11pt; margin: 18px 0 6px }
+.practice b, .practice strong { color: #1F7A99; text-transform: uppercase; font-size: 8.5pt; letter-spacing: 1.2px }
+h3 { font-size: 11pt; margin: 18px 0 6px } .lesson h2 { break-after: avoid } h4 { font-size: 11pt; margin: 14px 0 4px; color: #1F7A99; break-after: avoid } p { margin: 4px 0 8px } tr { break-inside: avoid } .obj { background: #F4F7FA; border-radius: 10px; padding: 8px 14px 4px; margin: 6px 0 8px; break-inside: avoid } .obj b { font-size: 8.5pt; letter-spacing: 1.2px; text-transform: uppercase; color: #3b4f63 } .box { border-left: 4px solid #1F7A99; background: #E8F3F7; padding: 8px 14px; border-radius: 0 10px 10px 0; margin: 8px 0; break-inside: avoid } .box b { color: #1F7A99; font-size: 8.5pt; letter-spacing: 1.2px; text-transform: uppercase; display: block } .dd { display: flex; gap: 12px; break-inside: avoid } .dd > div { flex: 1; border-radius: 10px; padding: 6px 12px; font-size: 10.2pt } .dd .do { background: #EAF6EE } .dd .dont { background: #FCEDED } .dd b { font-size: 8.5pt; letter-spacing: 1.2px; text-transform: uppercase } .qa td:first-child { width: 48% } .terms { font-size: 10pt; color: #3b4f63; margin: 6px 0 8px } ol { margin: 4px 0 8px; padding-left: 22px } ol li::marker { color: #1F7A99; font-weight: 700 }
 table { border-collapse: collapse; width: 100%; font-size: 10pt; break-inside: avoid } td, th { border: 1px solid #D5DEE7; padding: 6px 10px; text-align: left } th { background: #EEF2F6; font-size: 9pt; text-transform: uppercase; letter-spacing: 1px }
 .notes { margin-top: 12px; break-inside: avoid } .notes .line { border-bottom: 1px solid #C9D3DD; height: 24px }
 .disc { margin-top: 10px; font-size: 8.5pt; color: #6b7c8d; border-top: 1px solid #E3E9EF; padding-top: 8px }
@@ -51,10 +53,41 @@ def lesson_html(i, l):
     pts = points(l.get('transcript'))
     key = [p for p in pts if not p.lower().startswith('practice')]
     prac = [(lambda t: t[:1].upper() + t[1:])(re.sub(r'^practice:\s*', '', p, flags=re.I)) for p in pts if p.lower().startswith('practice')]
-    h = f'<section class="lesson"><h2><span class="n">{i}</span>{e(l["title"])}<span class="min">{l["minutes"]} min</span></h2>'
+    h = f'<section class="lesson short"><h2><span class="n">{i}</span>{e(l["title"])}<span class="min">{l["minutes"]} min</span></h2>'
     if key: h += '<ul>' + ''.join(f'<li>{e(p)}</li>' for p in key) + '</ul>'
     for p in prac: h += f'<div class="practice"><b>Practice &nbsp;</b>{e(p)}</div>'
     return h + '</section>'
+
+
+def blocks_html(blocks):
+    h = ''
+    for b in blocks:
+        t = b[0]
+        if t == 'p': h += f'<p>{e(b[1])}</p>'
+        elif t == 'h': h += f'<h4>{e(b[1])}</h4>'
+        elif t == 'ul': h += '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in b[1]) + '</ul>'
+        elif t == 'ol': h += '<ol>' + ''.join(f'<li>{e(x)}</li>' for x in b[1]) + '</ol>'
+        elif t == 'box': h += f'<div class="box"><b>{e(b[1])}</b>{e(b[2])}</div>'
+        elif t == 'dd': h += '<div class="dd"><div class="do"><b>Do</b><ul>' + ''.join(f'<li>{e(x)}</li>' for x in b[1]) + '</ul></div><div class="dont"><b>Do not</b><ul>' + ''.join(f'<li>{e(x)}</li>' for x in b[2]) + '</ul></div></div>'
+        elif t == 'tbl': h += '<table><tr>' + ''.join(f'<th>{e(x)}</th>' for x in b[1]) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{e(c)}</td>' for c in r) + '</tr>' for r in b[2]) + '</table>'
+    return h
+
+def syllabus_lesson(i, l, d):
+    h = f'<section class="lesson"><h2><span class="n">{i}</span>{e(l["title"])}<span class="min">{l["minutes"]} min</span></h2>'
+    h += '<div class="obj"><b>You will be able to</b><ul>' + ''.join(f'<li>{e(x)}</li>' for x in d['obj']) + '</ul></div>'
+    h += blocks_html(d['blocks'])
+    if d.get('activity'): h += f'<div class="practice"><b>Activity &nbsp;</b>{e(d["activity"])}</div>'
+    if d.get('check'): h += '<h4>Check yourself</h4><table class="qa"><tr><th>Question</th><th>Answer</th></tr>' + ''.join(f'<tr><td>{e(q)}</td><td>{e(a)}</td></tr>' for q, a in d['check']) + '</table>'
+    if d.get('terms'): h += '<p class="terms"><b>Key terms:</b> ' + ' &nbsp;|&nbsp; '.join(f'<b>{e(t)}</b> ' + e(m) for t, m in d['terms']) + '</p>'
+    return h + '</section>'
+
+def module_front(n, m, d):
+    h = f'<p>{e(d["intro"])}</p><div class="outcome"><b>By the end of this module you can</b><ul style="margin:4px 0 0">' + ''.join(f'<li>{e(x)}</li>' for x in d['objectives']) + '</ul></div>'
+    h += '<h4>Session plan</h4><table><tr><th>Lesson</th><th style="width:80px">Time</th></tr>' + ''.join(f'<tr><td>{i}. {e(l["title"])}</td><td>{l["minutes"]} min</td></tr>' for i, l in enumerate(m['lessons'], 1)) + '</table>'
+    return h
+
+def module_end(d):
+    return '<h3>Revision summary</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in d['summary']) + '</ul>'
 
 def page(n, title, hours, outcome, body, total):
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
@@ -76,13 +109,21 @@ with sync_playwright() as pw:
         mins = sum(l['minutes'] for l in m['lessons']); hrs = mins / 60
         hours = (f'{hrs:g} hour' + ('s' if hrs != 1 else '')) + ' of training'
         outcome = next((l['description'] for l in m['lessons'] if l.get('description') and n < total), '')
-        body = ''.join(lesson_html(i, l) for i, l in enumerate(m['lessons'], 1)) if n < total else ''
+        if n < total and n in SYL:
+            d = SYL[n]
+            body = module_front(n, m, d) + ''.join(syllabus_lesson(i, l, dl) for i, (l, dl) in enumerate(zip(m['lessons'], d['lessons']), 1)) + module_end(d)
+            outcome = ''
+        else:
+            body = ''.join(lesson_html(i, l) for i, l in enumerate(m['lessons'], 1)) if n < total else ''
         if n == total:
             l = m['lessons'][0]
             rules = course['pass_rules']; ck = course['checklist']
-            body = f'<section class="lesson"><h2>{e(l["title"])}<span class="min">{l["minutes"]} min</span></h2>' + ''.join(f'<p style="margin:4px 0 8px">{e(x)}</p>' for x in l['transcript'].split('\n') if x.strip()) + '</section>'
+            body = f'<section class="lesson short"><h2>{e(l["title"])}<span class="min">{l["minutes"]} min</span></h2>' + ''.join(f'<p style="margin:4px 0 8px">{e(x)}</p>' for x in l['transcript'].split('\n') if x.strip()) + '</section>'
             body += '<h3>To earn the Common Core certificate</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in course['requirements_text']) + '</ul>'
             body += f'<h3>{e(ck["title"])}</h3><p style="margin:0 0 8px">{e(ck["description"])} Items marked <b>critical</b> must all be met.</p><table><tr><th>Step</th><th style="width:70px">Critical</th></tr>' + ''.join(f'<tr><td>{e(it["label"])}</td><td>{"Yes" if it["critical"] else ""}</td></tr>' for it in ck['items']) + '</table>'
+            body += '<h3>How to prepare</h3><ul><li>Re-read your notes and the Revision summary at the end of Modules 1 to 6.</li><li>Practise the hand hygiene steps and the 5 moments until you can do them without thinking.</li><li>Use the practice questions below, then ask your trainer about anything you got wrong.</li><li>Rest well the night before and bring your ID badge.</li></ul>'
+            body += '<h3>Practice questions (with answers)</h3><table class="qa"><tr><th>Question</th><th>Answer</th></tr>' + ''.join(f'<tr><td><i>{e(mo)}.</i> {e(q)}</td><td>{e(a)}</td></tr>' for mo, q, a in REVISION_BANK) + '</table>'
+            body += '<p class="terms">Practice questions are for revision. The real test has 20 questions drawn from the whole course.</p>'
         slug = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:48]
         fn = f'common-core-module-{n}-{slug}.pdf'
         pg = br.new_page(); pg.set_content(page(n, title, hours, outcome, body, total)); pg.wait_for_timeout(300)
