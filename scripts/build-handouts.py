@@ -100,7 +100,7 @@ def page(n, title, hours, outcome, body, total, endhtml=''):
 <div class="notes"><h3>Questions for my trainer</h3>{'<div class="line"></div>'*4}</div></div>
 <p class="disc">{e(disclaimer)}</p></body></html>"""
 
-mods = course['modules']; total = len(mods); files = []
+mods = course['modules']; total = len(mods); files = []; parts = []
 with sync_playwright() as pw:
     br = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     for n, m in enumerate(mods, 1):
@@ -124,6 +124,7 @@ with sync_playwright() as pw:
             body += '<h3>How to prepare</h3><ul><li>Re-read your notes and the Revision summary at the end of Modules 1 to 6.</li><li>Practise the hand hygiene steps and the 5 moments until you can do them without thinking.</li><li>Use the practice questions below, then ask your trainer about anything you got wrong.</li><li>Rest well the night before and bring your ID badge.</li></ul>'
             body += '<h3>Practice questions (with answers)</h3><table class="qa"><tr><th>Question</th><th>Answer</th></tr>' + ''.join(f'<tr><td><i>{e(mo)}.</i> {e(q)}</td><td>{e(a)}</td></tr>' for mo, q, a in REVISION_BANK) + '</table>'
             body += '<p class="terms">Practice questions are for revision. The real test has 20 questions drawn from the whole course.</p>'
+        parts.append((n, title, hours, body, endhtml))
         slug = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:48]
         fn = f'common-core-module-{n}-{slug}.pdf'
         pg = br.new_page(); pg.set_content(page(n, title, hours, outcome, body, total, endhtml)); pg.wait_for_timeout(300)
@@ -132,5 +133,29 @@ with sync_playwright() as pw:
                footer_template=f'<div style="width:100%;font-size:8px;color:#6b7c8d;padding:0 18mm;display:flex;justify-content:space-between;font-family:Arial"><span>VTIARA Training Academy · Common Core · Module {n}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')
         pg.close(); files.append({'n': n, 'module_id_title': m['title'], 'file': '/resources/common-core/' + fn, 'pdf_title': f'Module {n} study notes (PDF)'})
         print(n, fn)
+
+    # ---- one combined trainer syllabus PDF
+    TOUT = ROOT + 'docs/'
+    import os; os.makedirs(TOUT, exist_ok=True)
+    A = course['assessment']
+    cover = f"""<section class="cover"><img src="data:image/png;base64,{logo}" alt="VTIARA Training Academy" style="height:64px"><p class="eyebrow" style="margin-top:90px">Trainer syllabus</p><h1 style="font-size:36pt;line-height:1.1">{e(course['title'])}</h1><p style="font-size:14pt;color:#1F7A99;margin:6px 0 24px">{e(course['duration_label'])} &nbsp;·&nbsp; {len(mods)} modules &nbsp;·&nbsp; {sum(len(m['lessons']) for m in mods)} lessons</p><p style="max-width:140mm;font-size:11.5pt">{e(course['overview'])}</p><p style="margin-top:40px;font-size:9pt;color:#6b7c8d">Draft for review by the Academy Head and Medical Advisor. Items marked "Your trainer will confirm" are filled in per branch.</p></section>"""
+    rows = ''.join(f'<tr><td>{n}</td><td>{e(t)}</td><td>{e(h.replace(" of training", ""))}</td></tr>' for n, t, h, _, _ in parts)
+    overview = f"""<section class="mod"><p class="eyebrow">Programme overview</p><h1>How the 16 hours run</h1>
+<h4>Who it is for</h4><p>{e(course['audience'])}</p>
+<h4>Entry requirements</h4><ul>{''.join(f'<li>{e(x)}</li>' for x in course['eligibility'])}</ul>
+<h4>What learners can do at the end</h4><ul>{''.join(f'<li>{e(x)}</li>' for x in course['outcomes'])}</ul>
+<h4>Modules</h4><table><tr><th style="width:50px">No.</th><th>Module</th><th style="width:110px">Hours</th></tr>{rows}</table>
+<h4>Schedule</h4><p>The course runs over 2.5 days: 6 hours + 5.5 hours + 4.5 hours. Languages: {e(', '.join(course['languages']))}. Learning modes: classroom sessions, demonstrations, role-play and a short quiz.</p>
+<h4>To earn the {e(course['certificate_title'])} certificate</h4><ul>{''.join(f'<li>{e(x)}</li>' for x in course['requirements_text'])}</ul>
+<p>Certificate validity: {course['validity_months']} months. Knowledge test: {A['num_questions']} questions, {A['time_limit_min']} minutes, pass mark {A['pass_mark']}%; a learner below the pass mark revises with the trainer and retakes after {A['retake_after_days']} days. Trainer approval is required.</p>
+<h4>How to use this guide</h4><ul><li>Each lesson has objectives, notes to teach from, an activity and self-check questions with answers.</li><li>Read the notes, run the activity, then ask the self-check questions out loud before moving on.</li><li>Fill in every "Your trainer will confirm" item for your branch before the first session.</li><li>Keep to the time in each session plan. Practicals (hand hygiene, PPE, waste sorting, fainting drill, branch walk-through) are never skipped.</li><li>Clinical content here is a training aid. Staff never diagnose or prescribe.</li></ul></section>"""
+    mods_html = ''.join(f'<section class="mod"><p class="eyebrow">Module {n} of {total}</p><h1>{e(t)}</h1><div class="meta"><span class="chip">{h.replace(" of training", "")}</span></div>{b}{en}</section>' for n, t, h, b, en in parts)
+    doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS} .mod {{ break-before: page }} .cover {{ break-after: page; padding-top: 30mm }}</style></head><body>{cover}{overview}{mods_html}<p class="disc">{e(disclaimer)}</p></body></html>"""
+    pg = br.new_page(); pg.set_content(doc); pg.wait_for_timeout(500)
+    tfile = TOUT + 'VTIARA-Common-Core-Trainer-Syllabus.pdf'
+    pg.pdf(path=tfile, format='A4', print_background=True, margin={'top': '16mm', 'bottom': '18mm', 'left': '18mm', 'right': '18mm'},
+           display_header_footer=True, header_template='<span></span>',
+           footer_template='<div style="width:100%;font-size:8px;color:#6b7c8d;padding:0 18mm;display:flex;justify-content:space-between;font-family:Arial"><span>VTIARA Training Academy · Common Core Training · Trainer syllabus</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')
+    pg.close(); print('trainer', tfile)
     br.close()
 json.dump(files, open('/tmp/handouts.json', 'w'), indent=1)
