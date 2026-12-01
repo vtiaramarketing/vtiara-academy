@@ -10,7 +10,9 @@ for (const f of ['.env.production.local', '.env.production', '.env.local', '.env
     if (m && env[m[1]] === undefined) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
 }
-const site = (env.VITE_SITE_URL || 'https://academy.vtiaraclinic.com').replace(/\/$/, '');
+const main = 'https://academy.vtiaraclinic.com';
+// Only the main site URL is ever published; any *.vercel.app value is ignored.
+const site = (env.VITE_SITE_URL && !env.VITE_SITE_URL.includes('vercel.app') ? env.VITE_SITE_URL : main).replace(/\/$/, '');
 
 const content = JSON.parse(readFileSync('src/data/content.json', 'utf8'));
 const courses = content.courses.filter((c) => c.status !== 'draft' && c.status !== 'archived');

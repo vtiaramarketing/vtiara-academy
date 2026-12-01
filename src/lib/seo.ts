@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { SITE_URL, BRAND } from '@/data/seo';
 
-const SITE = ((import.meta.env.VITE_SITE_URL as string | undefined) || SITE_URL).replace(/\/$/, '');
+const ENV_SITE = (import.meta.env.VITE_SITE_URL as string | undefined) || '';
+// Always use the main site URL; ignore any *.vercel.app address.
+const SITE = (ENV_SITE && !ENV_SITE.includes('vercel.app') ? ENV_SITE : SITE_URL).replace(/\/$/, '');
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
