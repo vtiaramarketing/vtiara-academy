@@ -7,6 +7,7 @@ import { Badge, CourseImage, Disclaimer, Empty, Notice, Spinner, Tabs } from '@/
 import { CourseCard, EnrolModal, PrerequisiteNotice, validityText } from '@/components/CourseBits';
 import { ContactCtas, FeeBox } from '@/components/Cta';
 import { usePageMeta } from '@/lib/seo';
+import { COURSE_SEO, courseLd } from '@/data/seo';
 import { MODE_LABEL, cn, fmtDate, fmtTime } from '@/lib/utils';
 import type { Assessment, BatchAvailability, Checklist, Course, CourseModule, Enrolment } from '@/lib/types';
 
@@ -36,7 +37,8 @@ export default function CourseDetail() {
 
   useEffect(() => { if (sp.get('enrol') && data?.course.status === 'published') { setEnrol(true); sp.delete('enrol'); setSp(sp, { replace: true }); } }, [data, sp, setSp]);
 
-  usePageMeta(data ? `${data.course.title} course` : 'Course', data?.course.short_description ?? 'VTIARA Training Academy course details, curriculum, fees and upcoming batches.', { noindex: !loading && !data });
+  const cs = data ? COURSE_SEO[data.course.slug] : undefined;
+  usePageMeta(cs?.title ?? (data ? `${data.course.title} course` : 'Course'), cs?.description ?? data?.course.short_description ?? 'VTIARA Training Academy course details, curriculum, fees and upcoming batches.', { noindex: !loading && !data, keywords: cs?.keywords, jsonLd: data ? courseLd(data.course) : null });
   if (loading) return <Spinner />;
   if (!data) return <div className="section py-20"><Empty title="Course not found" action={<Link to="/courses" className="btn-primary">Back to courses</Link>} /></div>;
   const { course: c, modules, outline, batches, assessment, checklists } = data;

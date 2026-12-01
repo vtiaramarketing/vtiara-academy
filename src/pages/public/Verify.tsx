@@ -6,9 +6,10 @@ import { Spinner } from '@/components/ui';
 import { CERT_LABEL, cn, fmtDate } from '@/lib/utils';
 import type { Verification } from '@/lib/types';
 import { usePageMeta } from '@/lib/seo';
+import { PAGE_SEO } from '@/data/seo';
 
 export default function Verify() {
-  usePageMeta('Verify a certificate', 'Check a VTIARA Training Academy certificate by ID or QR code. Shows the name, course, dates and validity status only.');
+  usePageMeta(PAGE_SEO.verify.title, PAGE_SEO.verify.description, { keywords: PAGE_SEO.verify.keywords });
   const { certNo } = useParams();
   const nav = useNavigate();
   const [input, setInput] = useState(certNo ?? '');

@@ -3,12 +3,13 @@ import EnquiryForm from '@/components/EnquiryForm';
 import { ContactCtas } from '@/components/Cta';
 import { useSettings } from '@/lib/settings';
 import { usePageMeta } from '@/lib/seo';
+import { PAGE_SEO } from '@/data/seo';
 
 export default function Enquire() {
   const [sp] = useSearchParams();
   const call = sp.get('intent') === 'call';
   const { contact } = useSettings();
-  usePageMeta(call ? 'Book a counselling call' : 'Enquire', 'Ask about VTIARA Training Academy courses, fees and upcoming batches in Bangalore. Enquire by form or WhatsApp, or book a counselling call.');
+  usePageMeta(call ? 'Book a Counselling Call | VTIARA Academy' : PAGE_SEO.enquire.title, PAGE_SEO.enquire.description, { keywords: PAGE_SEO.enquire.keywords });
   return (
     <div className="section grid gap-10 py-14 lg:grid-cols-[1fr_380px]">
       <div>

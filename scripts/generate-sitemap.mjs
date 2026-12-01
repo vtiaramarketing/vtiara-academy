@@ -10,14 +10,20 @@ for (const f of ['.env.production.local', '.env.production', '.env.local', '.env
     if (m && env[m[1]] === undefined) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
 }
-const site = (env.VITE_SITE_URL || '').replace(/\/$/, '');
-if (!site) { console.warn('[sitemap] VITE_SITE_URL is not set, so sitemap.xml was not generated.'); process.exit(0); }
+const site = (env.VITE_SITE_URL || 'https://academy.vtiaraclinic.com').replace(/\/$/, '');
 
 const content = JSON.parse(readFileSync('src/data/content.json', 'utf8'));
-const paths = ['/', '/courses', '/enquire', '/verify', '/privacy', '/terms', '/certificate-terms',
-  ...content.courses.filter((c) => c.status !== 'draft' && c.status !== 'archived').map((c) => `/courses/${c.slug}`)];
+const courses = content.courses.filter((c) => c.status !== 'draft' && c.status !== 'archived');
+// [path, changefreq, priority]
+const pages = [
+  ['/', 'weekly', '1.0'], ['/courses', 'weekly', '0.9'],
+  ...courses.map((c) => [`/courses/${c.slug}`, 'monthly', c.slug === 'common-core' ? '0.9' : c.duration_hours ? '0.8' : '0.5']),
+  ['/enquire', 'monthly', '0.7'], ['/verify', 'yearly', '0.4'],
+  ['/privacy', 'yearly', '0.3'], ['/terms', 'yearly', '0.3'], ['/certificate-terms', 'yearly', '0.3'],
+];
+const paths = pages.map((p) => p[0]);
 const today = new Date().toISOString().slice(0, 10);
-const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${site}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(([p, f, pr]) => `  <url><loc>${site}${p}</loc><lastmod>${today}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join('\n')}\n</urlset>\n`;
 writeFileSync('public/sitemap.xml', xml);
 const robots = readFileSync('public/robots.txt', 'utf8').replace(/^Sitemap:.*$/m, `Sitemap: ${site}/sitemap.xml`);
 writeFileSync('public/robots.txt', robots);

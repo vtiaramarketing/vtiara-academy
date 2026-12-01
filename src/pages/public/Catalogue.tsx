@@ -6,6 +6,7 @@ import { Empty, Spinner, ErrorNote, Disclaimer } from '@/components/ui';
 import { MODE_LABEL } from '@/lib/utils';
 import type { Course, LearningMode } from '@/lib/types';
 import { usePageMeta } from '@/lib/seo';
+import { PAGE_SEO } from '@/data/seo';
 import { UI_CATEGORIES, inCategory, type UiCategory } from '@/lib/pathways';
 import { useSearchParams } from 'react-router-dom';
 
@@ -17,7 +18,7 @@ const DURATIONS = [
 ];
 
 export default function Catalogue() {
-  usePageMeta('Courses', 'Browse VTIARA Training Academy courses: Common Core and role-specific training for clinical, support and front-office roles in Bangalore.');
+  usePageMeta(PAGE_SEO.courses.title, PAGE_SEO.courses.description, { keywords: PAGE_SEO.courses.keywords });
   const { data, loading, error } = useQuery(() => backend.select<Course>('courses', { order: ['sort_order'] }), []);
   const [sp0] = useSearchParams();
   const [q, setQ] = useState(sp0.get('q') ?? '');

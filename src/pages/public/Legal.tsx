@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { Disclaimer, Notice } from '@/components/ui';
 import { usePageMeta } from '@/lib/seo';
+import { PAGE_SEO } from '@/data/seo';
 
 function Page({ title, updated = 'November 2026', children }: { title: string; updated?: string; children: ReactNode }) {
   return (
@@ -16,7 +17,7 @@ function Page({ title, updated = 'November 2026', children }: { title: string; u
 }
 
 export function Privacy() {
-  usePageMeta('Privacy policy', 'How VTIARA Training Academy handles learner and enquiry information.');
+  usePageMeta(PAGE_SEO.privacy.title, PAGE_SEO.privacy.description, { keywords: PAGE_SEO.privacy.keywords });
   return (
     <Page title="Privacy Policy">
       <section><h2>What we collect</h2><p>To run your training we collect only what is needed: your name, contact details, city, preferred language, learner or employee ID, role and branch. Nurses also provide their Nursing Council registration number and supporting document so we can verify eligibility. We also keep your progress, attendance, assessment results, practical assessments and trainer feedback.</p></section>
@@ -30,7 +31,7 @@ export function Privacy() {
 }
 
 export function Terms() {
-  usePageMeta('Terms and conditions', 'Terms for using the VTIARA Training Academy platform and courses.');
+  usePageMeta(PAGE_SEO.terms.title, PAGE_SEO.terms.description, { keywords: PAGE_SEO.terms.keywords });
   return (
     <Page title="Terms and Conditions">
       <section><h2>Using the academy</h2><p>The academy is for training VTIARA team members and approved trainees. Keep your login private and do not share course materials, assessments or recordings outside the academy.</p></section>
@@ -44,7 +45,7 @@ export function Terms() {
 }
 
 export function CertificateTerms() {
-  usePageMeta('Certificate terms', 'What a VTIARA Training Academy certificate does and does not authorise, validity and verification.');
+  usePageMeta(PAGE_SEO.certificateTerms.title, PAGE_SEO.certificateTerms.description, { keywords: PAGE_SEO.certificateTerms.keywords });
   return (
     <Page title="Certificate Verification Terms">
       <section><h2>Purpose</h2><p>Verification lets employers, clinics and patients confirm that a certificate was genuinely issued by VTIARA Training Academy and whether it is currently valid.</p></section>

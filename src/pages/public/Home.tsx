@@ -8,6 +8,7 @@ import { ContactCtas } from '@/components/Cta';
 import TrainerPhoto from '@/components/TrainerPhoto';
 import EnquiryForm from '@/components/EnquiryForm';
 import { usePageMeta } from '@/lib/seo';
+import { PAGE_SEO, ORG_LD } from '@/data/seo';
 import { useSettings } from '@/lib/settings';
 import { cn, fmtDate, fmtTime } from '@/lib/utils';
 import type { BatchAvailability, Course, TrainerProfile, Testimonial } from '@/lib/types';
@@ -37,7 +38,7 @@ const FAQ = [
 
 export default function Home() {
   const { data, loading } = useQuery(() => backend.select<Course>('courses', { eq: { status: 'published' }, order: ['sort_order'] }), []);
-  usePageMeta('Clinical and front-office training in Bangalore', 'VTIARA Training Academy offers role-based training and verified certificates for clinic teams in Bangalore. Learn online, at the academy or blended. Enquire on WhatsApp or book a counselling call.');
+  usePageMeta(PAGE_SEO.home.title, PAGE_SEO.home.description, { keywords: PAGE_SEO.home.keywords, jsonLd: ORG_LD });
   const { settings } = useSettings();
   const { data: batches } = useQuery(async () => {
     const [b, cs] = await Promise.all([backend.select<BatchAvailability>('v_batch_availability', { order: ['starts_on'] }), backend.select<Course>('courses', {})]);
