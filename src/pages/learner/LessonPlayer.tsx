@@ -108,7 +108,7 @@ export default function LessonPlayer() {
           </div>
 
           <div role="tablist" className="mt-5 flex gap-1 border-b border-navy/10">
-            {([['about', 'About', FileText], ['transcript', 'Transcript', FileText], ['ask', 'Ask trainer', MessageCircle]] as const).map(([id, l, I]) => (
+            {([['about', 'About', FileText], ['transcript', 'Transcript', FileText], ['ask', 'Ask trainer', MessageCircle]] as const).filter(([id]) => id !== 'transcript' || current.lesson_type === 'video').map(([id, l, I]) => (
               <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={cn('flex items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold', tab === id ? 'border-teal text-teal' : 'border-transparent text-navy/55')}><I className="h-4 w-4" />{l}</button>
             ))}
           </div>

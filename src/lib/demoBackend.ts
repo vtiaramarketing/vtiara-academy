@@ -61,8 +61,8 @@ function buildSeed(): DemoState {
         T('lessons').push({
           id: `lesson:${c.slug}:${mi}:${li}`, module_id: mid, course_id: cid, title: l.title, description: l.description,
           video_path: null, duration_min: l.minutes,
-          transcript: l.transcript || `Transcript for "${l.title}" will appear here once the recorded class is uploaded.`, position: li + 1,
-          lesson_type: 'video', body: null, external_url: null, video_url: null, video_provider: null, is_published: true,
+          transcript: l.transcript || `Transcript for "${l.title}" is not available yet.`, position: li + 1,
+          lesson_type: 'text', body: l.transcript ?? null, external_url: null, video_url: null, video_provider: null, is_published: true,
           content_status: 'published', content_version: 1, reviewed_by: null, reviewed_on: null, next_review_on: null,
         }));
     });

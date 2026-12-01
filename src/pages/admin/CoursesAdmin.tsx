@@ -48,7 +48,7 @@ export default function CoursesAdmin() {
   };
   const saveLesson = async () => {
     if (!lesson?.title?.trim()) { setLessonErr('Title is required.'); return; }
-    const t = lesson.lesson_type ?? 'video';
+    const t = lesson.lesson_type ?? 'text';
     const https = (u?: string | null) => !u || /^https:\/\//i.test(u);
     if (!https(lesson.external_url) || !https(lesson.video_url)) { setLessonErr('Links must start with https://'); return; }
     if ((t === 'pdf' || t === 'link') && !lesson.external_url) { setLessonErr('Add the link for this lesson.'); return; }
@@ -141,7 +141,7 @@ export default function CoursesAdmin() {
                     <button className="text-teal" onClick={() => togglePublish('lessons', l.id, l.content_status !== 'published')}>{l.content_status === 'published' ? 'Unpublish' : 'Publish'}</button>
                     <button className="text-red-600" onClick={() => { if (confirm('Delete this lesson?')) rm('lessons', l.id); }}>Remove</button>
                   </span></li>))}</ul>
-              <button className="btn-outline btn-sm mt-3" onClick={() => { setLessonErr(''); setLesson({ module_id: m.id, course_id: m.course_id, position: ls.length + 1, lesson_type: 'video', duration_min: 10, title: '', content_status: 'draft', content_version: 1 }); }}>Add lesson</button>
+              <button className="btn-outline btn-sm mt-3" onClick={() => { setLessonErr(''); setLesson({ module_id: m.id, course_id: m.course_id, position: ls.length + 1, lesson_type: 'text', duration_min: 10, title: '', content_status: 'draft', content_version: 1 }); }}>Add lesson</button>
             </div>); })}
           <div className="flex gap-2"><input className="input" placeholder="New module title" value={newMod} onChange={(e) => setNewMod(e.target.value)} /><button className="btn-primary" onClick={addModule}>Add module</button></div>
           <p className="text-xs text-navy/55">Videos are never stored in the database. Use a secure https video URL from your video provider, or upload to the private course-videos bucket.</p></div>}
@@ -151,11 +151,11 @@ export default function CoursesAdmin() {
         {lesson && <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Title"><input className="input" value={lesson.title ?? ''} onChange={(e) => setLesson({ ...lesson, title: e.target.value })} /></Field>
-            <Field label="Type"><select className="input" value={lesson.lesson_type ?? 'video'} onChange={(e) => setLesson({ ...lesson, lesson_type: e.target.value as LessonType })}>{(Object.keys(LESSON_TYPE_LABEL) as LessonType[]).map((t) => <option key={t} value={t}>{LESSON_TYPE_LABEL[t]}</option>)}</select></Field>
+            <Field label="Type"><select className="input" value={lesson.lesson_type ?? 'text'} onChange={(e) => setLesson({ ...lesson, lesson_type: e.target.value as LessonType })}>{(Object.keys(LESSON_TYPE_LABEL) as LessonType[]).map((t) => <option key={t} value={t}>{LESSON_TYPE_LABEL[t]}</option>)}</select></Field>
             <Field label="Duration (minutes)"><input type="number" min={1} className="input" value={lesson.duration_min ?? 10} onChange={(e) => setLesson({ ...lesson, duration_min: Number(e.target.value) })} /></Field>
           </div>
           <Field label="Description"><textarea className="input" rows={2} value={lesson.description ?? ''} onChange={(e) => setLesson({ ...lesson, description: e.target.value })} /></Field>
-          {(lesson.lesson_type ?? 'video') === 'video' && <div className="grid gap-4 sm:grid-cols-2"><Field label="Secure video URL (https)"><input className="input" value={lesson.video_url ?? ''} onChange={(e) => setLesson({ ...lesson, video_url: e.target.value })} placeholder="https://" /></Field><Field label="Provider reference" hint="e.g. Vimeo, Mux"><input className="input" value={lesson.video_provider ?? ''} onChange={(e) => setLesson({ ...lesson, video_provider: e.target.value })} /></Field></div>}
+          {(lesson.lesson_type ?? 'text') === 'video' && <div className="grid gap-4 sm:grid-cols-2"><Field label="Secure video URL (https)"><input className="input" value={lesson.video_url ?? ''} onChange={(e) => setLesson({ ...lesson, video_url: e.target.value })} placeholder="https://" /></Field><Field label="Provider reference" hint="e.g. Vimeo, Mux"><input className="input" value={lesson.video_provider ?? ''} onChange={(e) => setLesson({ ...lesson, video_provider: e.target.value })} /></Field></div>}
           {(lesson.lesson_type === 'pdf' || lesson.lesson_type === 'link') && <Field label={lesson.lesson_type === 'pdf' ? 'Document link (https)' : 'External link (https)'}><input className="input" value={lesson.external_url ?? ''} onChange={(e) => setLesson({ ...lesson, external_url: e.target.value })} placeholder="https://" /></Field>}
           {lesson.lesson_type === 'text' && <Field label="Lesson text"><textarea className="input" rows={8} value={lesson.body ?? ''} onChange={(e) => setLesson({ ...lesson, body: e.target.value })} /></Field>}
           <fieldset className="rounded-2xl border border-navy/10 p-4">
