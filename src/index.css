@@ -30,6 +30,7 @@
   .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-navy/10 bg-white px-3.5 py-1.5 text-sm font-medium text-navy/80 transition hover:border-teal hover:text-teal; }
   .chip-on { @apply border-navy bg-navy text-white hover:border-navy hover:text-white; }
   .input { @apply w-full rounded-xl border border-navy/15 bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-navy/40 focus:border-accent focus:ring-1 focus:ring-accent; }
+  select.input { @apply appearance-none bg-no-repeat pr-10; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231b2b44' stroke-opacity='.6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: right 0.9rem center; background-size: 1rem; }
   .label { @apply mb-1.5 block text-sm font-medium text-navy; }
   .eyebrow { @apply text-xs font-semibold tracking-wide text-teal; }
   .section { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
