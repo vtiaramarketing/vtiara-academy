@@ -5,7 +5,9 @@ import json, re, html, base64, sys
 sys.path.insert(0, ROOT_DIR := __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import importlib
 SLUG = sys.argv[1] if len(sys.argv) > 1 else 'common-core'
-_syl = importlib.import_module('syllabus_data' if SLUG == 'common-core' else 'syllabus_housekeeping')
+_MODS = {'common-core': 'syllabus_data', 'housekeeping': 'syllabus_housekeeping', 'skin-therapist': 'syllabus_skin_therapist', 'staff-nurse': 'syllabus_staff_nurse', 'telecaller': 'syllabus_telecaller'}
+_syl = importlib.import_module(_MODS[SLUG])
+META = getattr(_syl, 'META', None)
 SYL, REVISION_BANK = _syl.MODULES, _syl.REVISION_BANK
 from playwright.sync_api import sync_playwright
 ROOT = '/home/claude/vtiara-academy/'
@@ -14,8 +16,9 @@ __import__('os').makedirs(OUT, exist_ok=True)
 course = next(c for c in json.load(open(ROOT + 'src/data/content.json'))['courses'] if c['slug'] == SLUG)
 CT = course['title']
 A = course['assessment']
-PREP = ('Practise the hand hygiene steps and the 5 moments until you can do them without thinking.' if SLUG == 'common-core' else 'Practise the dilution, the cleaning order, the spill steps and the bin colours until you can do them without thinking.')
-FLOW = ('{FLOW}' if SLUG == 'common-core' else 'Practicals (dilution, timed room turnover, spill drill, waste sorting) are never skipped.')
+PREP = META['prep'] if META else ('Practise the hand hygiene steps and the 5 moments until you can do them without thinking.' if SLUG == 'common-core' else 'Practise the dilution, the cleaning order, the spill steps and the bin colours until you can do them without thinking.')
+FLOW = META['flow'] if META else ('{FLOW}' if SLUG == 'common-core' else 'Practicals (dilution, timed room turnover, spill drill, waste sorting) are never skipped.')
+FLOWTXT = 'Practicals (hand hygiene, PPE, waste sorting, fainting drill, branch walk-through) are never skipped.' if SLUG == 'common-core' else FLOW
 logo = base64.b64encode(open(ROOT + 'public/logo.png', 'rb').read()).decode()
 DISCLAIMER = re.search(r"DISCLAIMER\s*=\s*\n?\s*['\"`](.+?)['\"`]", open(ROOT + 'src/lib/utils.ts').read(), re.S)
 disclaimer = DISCLAIMER.group(1) if DISCLAIMER else 'Training aid only.'
@@ -108,12 +111,12 @@ def page(n, title, hours, outcome, body, total, endhtml=''):
 <div class="notes"><h3>Questions for my trainer</h3>{'<div class="line"></div>'*4}</div></div>
 <p class="disc">{e(disclaimer)}</p></body></html>"""
 
-SCHED = ('The course runs over 2.5 days: 6 hours + 5.5 hours + 4.5 hours.' if SLUG == 'common-core' else 'The course runs over 6 days: 16 hours of Common Core (taught first, with every VTIARA role) plus the 20 hours in this guide. Taught mostly through pictures and demonstrations, in Kannada, Hindi or the local language, with English terms for chemicals and equipment.')
+SCHED = META['sched'] if META else ('The course runs over 2.5 days: 6 hours + 5.5 hours + 4.5 hours.' if SLUG == 'common-core' else 'The course runs over 6 days: 16 hours of Common Core (taught first, with every VTIARA role) plus the 20 hours in this guide. Taught mostly through pictures and demonstrations, in Kannada, Hindi or the local language, with English terms for chemicals and equipment.')
 mods = course['modules']; total = len(mods); files = []; parts = []
 with sync_playwright() as pw:
     br = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     for n, m in enumerate(mods, 1):
-        title = re.sub(r'^[CH]\d+\s+', '', m['title'])
+        title = re.sub(r'^[A-Z]\d+\s+', '', m['title'])
         mins = sum(l['minutes'] for l in m['lessons']); hrs = mins / 60
         hours = (f'{hrs:g} hour' + ('s' if hrs != 1 else '')) + ' of training'
         outcome = next((l['description'] for l in m['lessons'] if l.get('description') and n < total), '')
@@ -157,11 +160,11 @@ with sync_playwright() as pw:
 <h4>Schedule</h4><p>{SCHED} Languages: {e(', '.join(course['languages']))}. Learning modes: classroom sessions, demonstrations, role-play and a short quiz.</p>
 <h4>To earn the {e(course['certificate_title'])} certificate</h4><ul>{''.join(f'<li>{e(x)}</li>' for x in course['requirements_text'])}</ul>
 <p>Certificate validity: {course['validity_months']} months. Knowledge test: {A['num_questions']} questions, {A['time_limit_min']} minutes, pass mark {A['pass_mark']}%; a learner below the pass mark revises with the trainer and retakes after {A['retake_after_days']} days. Trainer approval is required.</p>
-<h4>How to use this guide</h4><ul><li>Each lesson has objectives, notes to teach from, an activity and self-check questions with answers.</li><li>Read the notes, run the activity, then ask the self-check questions out loud before moving on.</li><li>Fill in every "Your trainer will confirm" item for your branch before the first session.</li><li>Keep to the time in each session plan. Practicals (hand hygiene, PPE, waste sorting, fainting drill, branch walk-through) are never skipped.</li><li>Clinical content here is a training aid. Staff never diagnose or prescribe.</li></ul></section>"""
+<h4>How to use this guide</h4><ul><li>Each lesson has objectives, notes to teach from, an activity and self-check questions with answers.</li><li>Read the notes, run the activity, then ask the self-check questions out loud before moving on.</li><li>Fill in every "Your trainer will confirm" item for your branch before the first session.</li><li>Keep to the time in each session plan. {FLOWTXT}</li><li>Clinical content here is a training aid. Staff never diagnose or prescribe.</li></ul></section>"""
     mods_html = ''.join(f'<section class="mod"><p class="eyebrow">Module {n} of {total}</p><h1>{e(t)}</h1><div class="meta"><span class="chip">{h.replace(" of training", "")}</span></div>{b}{en}</section>' for n, t, h, b, en in parts)
     doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS} .mod {{ break-before: page }} .cover {{ break-after: page; padding-top: 30mm }}</style></head><body>{cover}{overview}{mods_html}<p class="disc">{e(disclaimer)}</p></body></html>"""
     pg = br.new_page(); pg.set_content(doc); pg.wait_for_timeout(500)
-    tfile = TOUT + ('VTIARA-Common-Core-Trainer-Syllabus.pdf' if SLUG == 'common-core' else 'VTIARA-Housekeeping-Trainer-Syllabus.pdf')
+    tfile = TOUT + (META['trainer_file'] if META else ('VTIARA-Common-Core-Trainer-Syllabus.pdf' if SLUG == 'common-core' else 'VTIARA-Housekeeping-Trainer-Syllabus.pdf'))
     pg.pdf(path=tfile, format='A4', print_background=True, margin={'top': '16mm', 'bottom': '18mm', 'left': '18mm', 'right': '18mm'},
            display_header_footer=True, header_template='<span></span>',
            footer_template='<div style="width:100%;font-size:8px;color:#6b7c8d;padding:0 18mm;display:flex;justify-content:space-between;font-family:Arial"><span>VTIARA Training Academy · '+CT+' · Trainer syllabus</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')

@@ -551,28 +551,40 @@
           "title": "S1 Skin and hair science",
           "lessons": [
             {
-              "title": "Skin structure, types and the Fitzpatrick scale",
-              "minutes": 540,
-              "description": "The therapist can analyse skin and scalp, name common conditions and knows exactly when to call the doctor.",
-              "transcript": "Key points:\n- Skin layers and functions, the skin barrier, skin types\n- Fitzpatrick scale (types I-VI) and how each type reacts to sun and procedures"
+              "title": "Skin structure and types",
+              "minutes": 360,
+              "description": "Describe the layers and functions of the skin and name the skin types.",
+              "transcript": "Key points:\n- The skin has three layers: epidermis, dermis and hypodermis\n- The skin barrier keeps water in and germs out; harsh products and hot water damage it\n- Skin types: normal, oily, dry, combination, sensitive; dry lacks oil, dehydrated lacks water\n- You describe what you see; the doctor diagnoses"
             },
             {
-              "title": "Common skin conditions",
-              "minutes": 540,
+              "title": "The Fitzpatrick scale and sun protection",
+              "minutes": 360,
               "description": null,
-              "transcript": "Key points:\n- Acne and its grades, pigmentation (melasma, post-inflammatory), rosacea, eczema and dermatitis, ageing\n- Recognise infections (fungal, bacterial, viral) and refer them\n- Moles and spots that change (asymmetry, border, colour, diameter, evolving): always refer"
+              "transcript": "Key points:\n- Fitzpatrick types I to VI describe how skin reacts to sun; record the type on the chart\n- Darker skin (IV to VI) is more prone to dark marks after irritation or treatment; the doctor sets the plan\n- Use broad-spectrum sunscreen, reapply about every 2 hours outdoors\n- Sunscreen is needed every day, including cloudy days"
+            },
+            {
+              "title": "Acne, pigmentation and redness",
+              "minutes": 360,
+              "description": null,
+              "transcript": "Key points:\n- Acne comes from blocked oil openings; scrubbing and squeezing make it worse\n- Pigmentation (melasma, dark marks, sun spots) darkens with sun; sunscreen is part of every plan\n- Rosacea-type redness needs gentle handling: no hot steam or harsh scrubs without the doctor\n- Describe, record and refer; never name a diagnosis or promise results"
+            },
+            {
+              "title": "Other skin conditions and red flags",
+              "minutes": 360,
+              "description": null,
+              "transcript": "Key points:\n- Eczema, psoriasis and vitiligo do not spread; fungal, bacterial and viral infections can\n- Red flags: changing mole, fast-spreading or blistering rash, pus, heat, swelling or fever\n- Never treat skin with an active infection or unexplained rash; hold, record and call the doctor\n- Disinfect fully after any patient with a rash or infection"
             },
             {
               "title": "Hair and scalp science",
-              "minutes": 540,
+              "minutes": 360,
               "description": null,
-              "transcript": "Key points:\n- Hair cycle (anagen, catagen, telogen); patterns of hair loss (androgenetic, stress-related shedding, patchy loss, traction)\n- Scalp conditions such as dandruff and seborrhoeic dermatitis"
+              "transcript": "Key points:\n- Hair grows from follicles in cycles: growing, transition, resting\n- Losing 50 to 100 hairs a day is normal\n- Common concerns include shedding after stress or illness, thinning, patches and dandruff; the doctor diagnoses\n- Scalp infections and lice can spread"
             },
             {
               "title": "Lifestyle, and why diagnosis is the doctor's job",
-              "minutes": 540,
+              "minutes": 360,
               "description": null,
-              "transcript": "Key points:\n- Nutrition, sleep, stress and hair; why diagnosis is the doctor's job\n- Practice: skin type and Fitzpatrick identification on models; slide quiz; scalp photos"
+              "transcript": "Key points:\n- Sleep, stress, food, sun, smoking and habits all affect skin and hair\n- Therapists observe, record and assist; the doctor diagnoses, prescribes and changes plans\n- Never promise results; say the doctor will examine and advise\n- Advanced devices need Level 2"
             }
           ]
         },
@@ -582,20 +594,20 @@
             {
               "title": "Intake and contraindication checks",
               "minutes": 400,
-              "description": "The therapist completes an intake, finds contraindications, sets honest expectations and documents correctly.",
-              "transcript": "Key points:\n- Greeting, privacy, intake questions, medicines and allergies, pregnancy, skin and hair history\n- Contraindication check; stop and call the doctor if in doubt"
+              "description": "Take a complete intake and spot contraindications.",
+              "transcript": "Key points:\n- Ask every patient the same intake questions and write the answers in their own words\n- Check allergies, medicines, health, scarring history, pregnancy and recent sun or procedures\n- You raise the flag; the doctor decides; if unsure, do not start\n- Active infection or unexplained rash: hold treatment"
             },
             {
               "title": "Expectations, consent and photos",
               "minutes": 400,
               "description": null,
-              "transcript": "Key points:\n- Results take weeks to months; never guarantee\n- Consent forms; standard photo method (same light, angle, distance; no filters)"
+              "transcript": "Key points:\n- Set honest expectations; never promise or guarantee\n- Consent: explain in plain words, teach-back, signed form, patient may stop at any time\n- Photos only with written consent, standard light and angles, no filters\n- Photos are stored in the clinic system only"
             },
             {
               "title": "Handing the case to the doctor",
               "minutes": 400,
               "description": null,
-              "transcript": "Key points:\n- Handing the case to the doctor with a clear written note\n- Practice: 6 mock consultations scored by the trainer"
+              "transcript": "Key points:\n- A handover has four parts: who and why, background, what you saw, what you need\n- Record facts, not diagnoses; correct with one line and your initials\n- Escalate red flags, reactions, unwell patients and any doubt immediately\n- Records are legal documents: date, time and sign"
             }
           ]
         },
@@ -605,26 +617,26 @@
             {
               "title": "Set-up and hygiene",
               "minutes": 900,
-              "description": "The therapist performs approved facial and skin treatments safely and consistently.",
-              "transcript": "Key points:\n- Room set-up, tool hygiene, patient positioning, hand hygiene\n- Patch tests; product handling and shelf life"
+              "description": "Set up a clean room and tray and keep products free from contamination.",
+              "transcript": "Key points:\n- Clean the room, couch and tray before the patient arrives; check expiry and labels\n- Hand hygiene and gloves; single-use items once only; use a spatula, never double-dip\n- Sharps in the white container; waste in the colour-coded bins\n- Patch test when asked and record the result"
             },
             {
               "title": "Facial steps",
               "minutes": 900,
               "description": null,
-              "transcript": "Key points:\n- Cleansing, gentle exfoliation, steam and its cautions, masks, LED light, hydration and hydrafacial-type treatments\n- Extractions only of non-inflamed blackheads and whiteheads"
+              "transcript": "Key points:\n- Standard facial order: check, protect, cleanse, analyse, exfoliate, extract if signed off, massage, mask, serum and moisturiser, sunscreen, record\n- Adjust gently for oily, dry, sensitive and pigmented skin\n- Stop and call the doctor for persistent stinging, severe redness, swelling, blisters, faintness\n- Never squeeze inflamed pimples"
             },
             {
               "title": "Assisting peels and microneedling",
               "minutes": 900,
               "description": null,
-              "transcript": "Key points:\n- Assist superficial peels and microneedling when ordered by the doctor: preparing the skin, single-use sterile cartridges, timing, neutralising and soothing per the product protocol, immediate after-care"
+              "transcript": "Key points:\n- Peels and microneedling are done by the doctor or nurse; you assist\n- New sterile needle cartridge every time; sharps in the white container\n- Watch the patient, report pain or change at once, never change settings\n- Record, give written aftercare and book the review"
             },
             {
               "title": "Standard facial and practice",
               "minutes": 900,
               "description": null,
-              "transcript": "Key points:\n- Standard facial time plan: 60 minutes\n- Practice: 40 supervised facials in lab and floor"
+              "transcript": "Key points:\n- Practise full facials to SOP-T-01 under supervision and log each one\n- Reaction: stop, stay, call the doctor, apply nothing unordered, record (SOP-T-02)\n- Lip or face swelling or trouble breathing: call the emergency response at once\n- Logbook minimums include 40 facials; every entry signed"
             }
           ]
         },
@@ -634,20 +646,20 @@
             {
               "title": "Scalp analysis",
               "minutes": 800,
-              "description": "The therapist performs scalp analysis and approved scalp treatments and assists doctor-led hair procedures.",
-              "transcript": "Key points:\n- Scalp analysis with a trichoscope: capture and record, never diagnose"
+              "description": "Carry out and record a scalp analysis.",
+              "transcript": "Key points:\n- Take history: how long, where, hair care, products, past treatments, recent illness or stress\n- Examine in a standard order with good light and gloves; photos with consent\n- You describe and record; the doctor does the pull test and orders tests\n- Hand over in plain words"
             },
             {
               "title": "Scalp treatments",
               "minutes": 800,
               "description": null,
-              "transcript": "Key points:\n- Scalp cleansing and exfoliation, scalp massage, low-level light therapy"
+              "transcript": "Key points:\n- Scalp cleansing and massage are routine; medicated products only as ordered\n- Protect eyes and ears, use clean and single-use items, time the product\n- Never treat a scalp with infection, open sores or lice; tell the doctor\n- Reaction: stop, rinse, call, record (SOP-T-02)"
             },
             {
               "title": "Assisting mesotherapy and PRP",
               "minutes": 800,
               "description": null,
-              "transcript": "Key points:\n- Assist mesotherapy and PRP when ordered: room and tray set-up, patient comfort, labelling; blood draw and preparation by the nurse or doctor\n- Realistic timelines for hair regrowth; home-care routines\n- Practice: 20 scalp analyses, 15 hair treatments with logbook entries"
+              "transcript": "Key points:\n- The doctor performs mesotherapy and PRP; you prepare, label, assist and watch the patient\n- Label tubes with two identifiers; never mix patients' items\n- Sharps straight into the white container; report any needle-stick at once\n- Faint or unwell patient: lie down, call the nurse or doctor"
             }
           ]
         },
@@ -657,20 +669,20 @@
             {
               "title": "Light and skin",
               "minutes": 800,
-              "description": "The therapist understands device safety and can prepare and assist; independent operation needs Level 2.",
-              "transcript": "Key points:\n- Simple light physics: wavelength, targets in skin, why skin type matters"
+              "description": "Explain in simple words how light treatments work.",
+              "transcript": "Key points:\n- Light treatments use a wavelength absorbed by a target: pigment, blood or water\n- Darker skin is at higher risk of burns and marks; the doctor sets the plan\n- Level 1 assists; the doctor sets and runs the device; advanced devices need Level 2\n- Record skin type and recent sun"
             },
             {
               "title": "Laser safety",
               "minutes": 800,
               "description": null,
-              "transcript": "Key points:\n- Laser safety officer role, door signs, correct protective eyewear for the device's wavelength for everyone in the room, cooling, emergency stop\n- Settings are chosen by the doctor for each patient; therapists never change them"
+              "transcript": "Key points:\n- Hazards: eye injury, burns, fire, plume, electrical\n- Only the trained operator uses the device; everyone wears matching eyewear; door sign on and door closed\n- No reflective items; alcohol must dry before the laser\n- Tell the laser safety officer about near misses"
             },
             {
               "title": "Daily checks and reactions",
               "minutes": 800,
               "description": null,
-              "transcript": "Key points:\n- Daily checks, consumables, cleaning, logs; test patch routine\n- Burn and reaction first aid, then call the doctor\n- Practice: device handling on practice models and approved training tools only; no patient use until Level 2"
+              "transcript": "Key points:\n- Daily check: cables, handpiece, cooling, eyewear, door sign, fire safety; sign the log\n- Do not use a faulty device; report it\n- Blistering, whitening, dark marks or severe pain: stop, call the doctor, record\n- Lip or face swelling, wheeze or faintness: call the emergency response"
             }
           ]
         },
@@ -680,14 +692,14 @@
             {
               "title": "Common actives and sunscreen",
               "minutes": 360,
-              "description": "The therapist gives honest product advice and the right aftercare.",
-              "transcript": "Key points:\n- What common actives do: retinoids, AHA and BHA, vitamin C, niacinamide, azelaic acid\n- Sunscreen SPF 30 or higher, broad spectrum, reapplied every 2-3 hours outdoors"
+              "description": "Explain common skincare actives in plain words.",
+              "transcript": "Key points:\n- Moisturisers, exfoliating acids, retinoids, vitamin C and niacinamide are common actives with different benefits and side effects\n- Retinoids and acids increase sun sensitivity; use sunscreen\n- Prescription medicines are for the doctor\n- Broad-spectrum sunscreen every day, reapplied outdoors"
             },
             {
               "title": "Aftercare and reactions",
               "minutes": 360,
               "description": null,
-              "transcript": "Key points:\n- Aftercare sheet for each treatment; recognising reactions; honest, no-pressure product advice"
+              "transcript": "Key points:\n- Aftercare: sun protection, gentle care, do not pick, avoid heat and make-up as advised\n- Call the clinic for worsening pain, blisters, pus, fever, spreading redness or swelling\n- Lip or face swelling, trouble breathing or faintness: emergency\n- Give written aftercare, the clinic number and the review date; record it"
             }
           ]
         },
@@ -1020,20 +1032,20 @@
             {
               "title": "Item risk levels",
               "minutes": 240,
-              "description": "The nurse processes instruments so that every item used on a patient is clean and sterile.",
-              "transcript": "Key points:\n- Critical (enter skin or blood), semi-critical, non-critical; what each needs"
+              "description": "Classify items by infection risk and choose the right level of processing.",
+              "transcript": "Key points:\n- Critical items touch blood or broken skin: single-use or sterilise\n- Semi-critical items touch mucous membranes: high-level disinfection or sterilisation\n- Non-critical items touch intact skin: clean and disinfect\n- Never reprocess single-use items; when unsure, treat as higher risk"
             },
             {
               "title": "From dirty to sterile",
               "minutes": 240,
               "description": null,
-              "transcript": "Key points:\n- Point-of-use wipe, soak, manual or ultrasonic cleaning, rinse, dry, inspect, pack with indicator, sterilise, store"
+              "transcript": "Key points:\n- Order: point of use, transport, PPE, clean, rinse and dry, inspect, pack, sterilise, store\n- Dirty to clean in one direction; PPE, no bare hands on sharps\n- Open hinged instruments and brush joints; remove damaged items\n- Report needle-sticks at once"
             },
             {
               "title": "Steam sterilisation and load logs",
               "minutes": 240,
               "description": null,
-              "transcript": "Key points:\n- Cycle settings come from the autoclave and instrument manufacturers; chemical indicators in every pack; biological indicator tests as per policy\n- Load logs, pack dates, shelf life, storage, recall of failed loads; single-use items are never reprocessed\n- Practice: process a tray from dirty to sterile; read and sign a load log"
+              "transcript": "Key points:\n- Load loosely; do not open the door mid-cycle; check readout every cycle\n- Chemical indicator in and on every pack; biological indicator on the SOP schedule\n- Failed indicator: do not use the load; tell the infection-control lead\n- Wet, torn or out-of-date packs are never used; keep a load log"
             }
           ]
         },
@@ -1043,14 +1055,14 @@
             {
               "title": "The patient chart",
               "minutes": 180,
-              "description": "The nurse keeps complete, accurate and private clinical records.",
-              "transcript": "Key points:\n- Patient chart, vitals, history, allergies, medication orders, procedure notes, aftercare given"
+              "description": "Keep a clear, correct and complete patient chart.",
+              "transcript": "Key points:\n- The chart holds identity, history, allergies, orders, consent, notes, vitals and aftercare\n- Confirm two identifiers before any procedure, medicine or sample (SOP-N-01)\n- Sign, date and time every entry; correct with one line and initials\n- Never alter or backdate records"
             },
             {
               "title": "Consent, photos and incident forms",
               "minutes": 180,
               "description": null,
-              "transcript": "Key points:\n- Written consent for procedures; separate photo consent; minors and guardians\n- Incident and near-miss forms; privacy of records and the Digital Personal Data Protection Act, 2023\n- Practice: complete 5 mock charts; spot errors in 3 sample forms"
+              "transcript": "Key points:\n- Valid consent is informed, written, signed and dated before the procedure; patients can withdraw\n- Photos only with written consent, in the clinic system\n- Report incidents and near misses the same day; facts, not blame\n- Privacy: share only with those involved in care"
             }
           ]
         },
@@ -1060,20 +1072,20 @@
             {
               "title": "Medication safety",
               "minutes": 160,
-              "description": "The nurse stores, checks and gives medicines safely and records every step.",
-              "transcript": "Key points:\n- Right patient, right drug, right dose, right route, right time, right documentation; check expiry and look-alike names"
+              "description": "Apply the medication checks every time.",
+              "transcript": "Key points:\n- Check right patient, medicine, dose, route, time and documentation; read the label three times\n- Only give what is ordered; check allergies and expiry\n- Label every syringe and container; never use unlabelled ones; never share single-dose vials\n- Report errors at once"
             },
             {
               "title": "Storage and cold chain",
               "minutes": 160,
               "description": null,
-              "transcript": "Key points:\n- Room temperature items; refrigerator items at 2-8 degrees C with a twice-daily temperature log; report cold chain breaks"
+              "transcript": "Key points:\n- Store medicines locked, clean and dry; remove expired stock\n- Fridge 2 to 8 degrees; record min and max at least twice a day\n- Out-of-range fridge: do not use, quarantine, tell the doctor and record\n- No food in the medicine fridge"
             },
             {
               "title": "Topical anaesthetics and the emergency tray",
               "minutes": 160,
               "description": null,
-              "transcript": "Key points:\n- Topical anaesthetic creams only as ordered, on the specified area, for the time on the product label, then remove\n- Emergency tray contents set by the Medical Advisor; weekly check with signed list\n- Practice: read 10 orders and catch the errors; tray check"
+              "transcript": "Key points:\n- Apply topical anaesthetic only as ordered: product, amount, area and time\n- Too much can be toxic: tingling mouth, metallic taste, dizziness, drowsiness; stop and call the doctor\n- Emergency tray checked weekly and after use; in date and complete\n- Know where the tray is and what is on it"
             }
           ]
         },
@@ -1083,20 +1095,20 @@
             {
               "title": "Room set-up and patient preparation",
               "minutes": 400,
-              "description": "The nurse prepares patients and rooms and assists dermatologist-ordered procedures safely.",
-              "transcript": "Key points:\n- Room and tray set-up, patient identification, positioning and skin preparation"
+              "description": "Prepare the room, tray and patient with the pre-procedure checklist (SOP-N-01).",
+              "transcript": "Key points:\n- Use the pre-procedure checklist: identity, procedure and site, consent, allergies, orders, equipment, emergency tray\n- Aseptic technique: hand hygiene, gloves, no reaching over the field, replace anything contaminated\n- Explain, reassure, protect privacy and keep the patient comfortable\n- Do not start until every check is complete"
             },
             {
               "title": "Assisting procedures",
               "minutes": 400,
               "description": null,
-              "transcript": "Key points:\n- Assisting peels, microneedling, PRP, mesotherapy and injectables as ordered by the dermatologist\n- PRP blood draw and preparation per the device protocol; labelling of tubes"
+              "transcript": "Key points:\n- Assist without breaking sterility; know the steps\n- Watch the patient throughout; report pallor, sweating, faintness or pain at once\n- Label specimens in front of the patient with two identifiers, site, date and time\n- Record times, medicines and batch numbers"
             },
             {
               "title": "Dressings, monitoring and sharps",
               "minutes": 400,
               "description": null,
-              "transcript": "Key points:\n- Dressings and wound care; post-procedure monitoring; sharps handling\n- Practice: set up and assist 10 mock procedures on models; observe 10 real procedures"
+              "transcript": "Key points:\n- Apply dressings as ordered; watch for infection signs and tell the doctor\n- Monitor after procedures; discharge only when the doctor says so, with aftercare and the contact number\n- Dispose of sharps yourself in the white container; never recap, bend or pass by hand\n- Needle-stick: bleed, wash, tell the doctor, follow the exposure SOP"
             }
           ]
         },
@@ -1106,20 +1118,20 @@
             {
               "title": "Vital signs and when to call the doctor",
               "minutes": 320,
-              "description": "The nurse recognises and manages reactions and emergencies until the doctor arrives.",
-              "transcript": "Key points:\n- Vital signs and when to call the doctor"
+              "description": "Measure vital signs and know when to call the doctor.",
+              "transcript": "Key points:\n- Vital signs: pulse, breathing rate, blood pressure, oxygen, temperature\n- Adult guides: pulse 60 to 100, breathing 12 to 20, oxygen 95% or above; the doctor sets call criteria\n- Call the doctor for unwell appearance, numbers outside criteria, chest pain, swelling or if you are worried\n- Record numbers, time and action"
             },
             {
               "title": "Basic life support",
               "minutes": 320,
               "description": null,
-              "transcript": "Key points:\n- Adults: call for help, compressions at 100-120 a minute, depth 5-6 cm, 30 compressions to 2 breaths, AED as soon as available"
+              "transcript": "Key points:\n- Safe scene, check response, call for help, check breathing for up to 10 seconds\n- Compressions at 100 to 120 a minute, 5 to 6 cm deep, 30 compressions to 2 breaths\n- Use the AED as soon as it arrives; swap rescuers every 2 minutes\n- BLS certificate renewed every year"
             },
             {
               "title": "Anaphylaxis and other emergencies",
               "minutes": 320,
               "description": null,
-              "transcript": "Key points:\n- Anaphylaxis, fainting, low blood sugar, seizure, burns (cool under running water for 20 minutes), signs of local anaesthetic toxicity\n- Medicines in an emergency only as per the clinic's standing protocol or a doctor's order\n- Practice: BLS on a manikin with a certified instructor; two timed mock emergencies"
+              "transcript": "Key points:\n- Anaphylaxis signs: lip, face or tongue swelling, wheeze, trouble breathing, dizziness, low blood pressure\n- Call for help; lay flat with legs raised; adrenaline per protocol; oxygen; monitor; BLS if needed; hospital\n- Faint: lay flat and raise legs; low sugar: check glucose and treat per protocol\n- Run a team response with a leader and a recorder; debrief"
             }
           ]
         },
@@ -1129,8 +1141,8 @@
             {
               "title": "Counselling and teach-back",
               "minutes": 240,
-              "description": "The nurse explains procedures and aftercare clearly and confirms understanding.",
-              "transcript": "Key points:\n- Explaining the procedure, what to expect, warning signs, aftercare, follow-up\n- Teach-back to confirm understanding\n- Practice: counsel 5 mock patients"
+              "description": "Counsel with clear words and teach-back.",
+              "transcript": "Key points:\n- Plain words, short sentences, two or three points at a time, honest and warm\n- Teach-back: ask the patient to say it back; re-explain if needed\n- Aftercare: do, do not, expect; medicine instructions; warning signs; clinic number; review date\n- Never promise results; record that aftercare was given"
             }
           ]
         },
@@ -1920,20 +1932,20 @@
             {
               "title": "Voice",
               "minutes": 160,
-              "description": "The telecaller sounds warm, clear and calm, and listens before speaking.",
-              "transcript": "Key points:\n- Voice: pace, tone, smile in the voice, pausing, avoiding fillers and slang"
+              "description": "Use pace, tone and pauses to sound warm, clear and calm.",
+              "transcript": "Key points:\n- Speak a little slower; slow down for names, numbers and dates\n- Warm, steady tone with a smile; pause after questions\n- Avoid fillers, slang and \"yeah\"; replace \"I don't know\" with \"let me find out\"\n- Quiet space, good headset, sit upright"
             },
             {
               "title": "Listening and language",
               "minutes": 160,
               "description": null,
-              "transcript": "Key points:\n- Let the patient finish, repeat back the concern, ask one question at a time\n- Simple words in English and the local language; no medical jargon; spell out names and numbers"
+              "transcript": "Key points:\n- Let the patient finish; repeat back the concern; ask one question at a time\n- Use simple words in English and the local language; no jargon\n- Spell out and repeat back names, numbers and times\n- Summarise before the next step"
             },
             {
               "title": "Anxious, angry or confused patients",
               "minutes": 160,
               "description": null,
-              "transcript": "Key points:\n- Stay calm, apologise for the inconvenience, fix the problem or escalate\n- Practice: recorded 1-minute calls, playback and feedback"
+              "transcript": "Key points:\n- Calm voice, listen, acknowledge and apologise, fix or escalate\n- Anxious: slow and warm; angry: facts, no arguing; confused: small steps\n- Pain, swelling, bleeding or reaction: transfer to nurse or doctor at once\n- Never give medical advice"
             }
           ]
         },
@@ -1943,20 +1955,20 @@
             {
               "title": "Explaining common treatments",
               "minutes": 280,
-              "description": "The telecaller can explain each treatment in simple, approved words and knows what not to say.",
-              "transcript": "Key points:\n- For each common treatment (acne care, pigmentation, hair fall treatments, PRP and mesotherapy, laser hair reduction, anti-ageing facials and peels, dandruff care): what it is, who it may suit, typical sessions, visit time, general downtime"
+              "description": "Explain common treatments in simple approved words.",
+              "transcript": "Key points:\n- Explain each treatment in four parts: what, who, how, what next\n- Use approved descriptions and sheets only\n- Never say cure, painless, no side effects or permanent\n- Sessions, time and downtime come from the approved sheet"
             },
             {
               "title": "What to always add",
               "minutes": 280,
               "description": null,
-              "transcript": "Key points:\n- The doctor decides after examination; results vary; no guarantees\n- Prices and packages: where to find the current approved list"
+              "transcript": "Key points:\n- Always add: the doctor decides after examination, results vary, no guarantee\n- Quote only the current approved prices, packages and offers\n- If unsure, say you will confirm and call back\n- Offer the consultation instead of promising"
             },
             {
               "title": "Questions to transfer",
               "minutes": 280,
               "description": null,
-              "transcript": "Key points:\n- Transfer to the nurse or doctor: pregnancy, medicines, reactions, pain, anything about a current treatment\n- Practice: explain 5 treatments in 30 seconds each; quiz with a nurse"
+              "transcript": "Key points:\n- Transfer: pregnancy, medicines, allergies, reactions, pain, swelling, bleeding, fever, current treatment, safety questions\n- Explain why, give a short summary and stay on the line\n- If nobody is available, take a message and promise a call-back you can keep\n- Record every transfer"
             }
           ]
         },
@@ -1966,14 +1978,14 @@
             {
               "title": "The six call flows",
               "minutes": 300,
-              "description": "The telecaller follows the six VTIARA call flows with a clear opening, discovery, next step and close.",
-              "transcript": "Key points:\n- New enquiry, appointment booking, reminder, reschedule and cancellation, follow-up after visit, complaint call"
+              "description": "Follow the six VTIARA call flows.",
+              "transcript": "Key points:\n- The six flows: new enquiry, booking, reminder, reschedule and cancellation, follow-up, complaint\n- Booking: two options, confirm, read back, say what to bring\n- Follow-up on day 2 or 3: pain, swelling or reaction goes to nurse or doctor at once\n- Complaint: listen, apologise, log facts, branch manager the same hour"
             },
             {
               "title": "Structure of every call",
               "minutes": 300,
               "description": null,
-              "transcript": "Key points:\n- Opening, discovery questions, summary, next step and polite closing\n- Practice: 15 scripted calls, then unscripted"
+              "transcript": "Key points:\n- Five parts: opening, discovery, summary, next step, closing\n- Open questions then one at a time; note the patient's own words\n- Say the clinic name, your name and that the call is recorded\n- Every call ends with a clear next step"
             }
           ]
         },
@@ -1983,14 +1995,14 @@
             {
               "title": "Leads, fields and disposition codes",
               "minutes": 180,
-              "description": "The telecaller records every call accurately in the CRM the same day.",
-              "transcript": "Key points:\n- Create and update a lead; required fields; disposition codes; follow-up dates; notes in plain facts"
+              "description": "Create and update a lead with complete, accurate fields.",
+              "transcript": "Key points:\n- Record name, number, source, concern in the patient's words, treatment, branch, disposition, next follow-up and notes\n- Dispositions: booked, call back, not interested, wrong number, transferred\n- Every open lead has a follow-up date and time\n- Notes are facts only"
             },
             {
               "title": "Same-day updates and data privacy",
               "minutes": 180,
               "description": null,
-              "transcript": "Key points:\n- Same-day update rule; duplicate checking; no patient data in personal notes or chats\n- Practice: 20 entries in the practice CRM; error review"
+              "transcript": "Key points:\n- Enter the call during or straight after it; never later than the same day\n- Search before creating to avoid duplicates\n- Patient data only in the CRM; never in personal notes or chats\n- Lock the screen; never share passwords"
             }
           ]
         },
@@ -2000,14 +2012,14 @@
             {
               "title": "Listen, acknowledge, answer, offer",
               "minutes": 180,
-              "description": "The telecaller answers concerns with facts and offers a consultation, never pressure.",
-              "transcript": "Key points:\n- Listen, acknowledge, answer with facts, offer the next step (a consultation), never pressure"
+              "description": "Use the pattern: listen, acknowledge, answer, offer.",
+              "transcript": "Key points:\n- Pattern: listen, acknowledge, answer with facts, offer the next step\n- Offer the consultation; never pressure\n- No false urgency or exaggerated claims\n- Respect a no and leave the door open"
             },
             {
               "title": "Common objections",
               "minutes": 180,
               "description": null,
-              "transcript": "Key points:\n- Price, fear, time, 'I will think', 'another clinic is cheaper', 'is it safe?'\n- Never create false urgency or exaggerated claims\n- Practice: role-play 10 objections with a coach"
+              "transcript": "Key points:\n- Price: acknowledge, explain what is included, mention approved packages\n- Fear: the doctor explains and checks first\n- Safe? Results? The doctor checks first; results vary\n- Never criticise another clinic; never create false urgency"
             }
           ]
         },
@@ -2017,14 +2029,14 @@
             {
               "title": "Who you may call",
               "minutes": 120,
-              "description": "The telecaller follows consent, telecom and privacy rules on every call.",
-              "transcript": "Key points:\n- Call only people who enquired or consented; honour do-not-disturb requests and the telecom commercial-communication rules (DND registry, registered sender and templates) as confirmed by the legal advisor"
+              "description": "Call only people who enquired or consented and respect do-not-disturb.",
+              "transcript": "Key points:\n- Call only people who enquired, booked or consented\n- Honour a stop or do-not-disturb request at once and record it\n- Follow telecom rules as confirmed by the legal advisor\n- No outside or bought lists; if in doubt, do not call"
             },
             {
               "title": "Recording, privacy and claims",
               "minutes": 120,
               "description": null,
-              "transcript": "Key points:\n- Tell patients when calls are recorded; never share patient details with anyone else\n- No claims of guaranteed results, cure, or medical advice; no fake urgency\n- Practice: spot the violations in 8 sample calls"
+              "transcript": "Key points:\n- Tell the patient the call may be recorded\n- Never share patient details with anyone else\n- No guarantees, cure claims, medical advice or false urgency\n- Guarantee, medical advice or privacy breach is an automatic fail"
             }
           ]
         },
@@ -2034,8 +2046,8 @@
             {
               "title": "Mock calls with coach feedback",
               "minutes": 480,
-              "description": "The telecaller reaches an 85% average on scored mock calls with no critical error.",
-              "transcript": "Key points:\n- 20 mock calls scored with the call scoring sheet; coach feedback after each 5"
+              "description": "Make scored mock calls that follow the flows and compliance rules.",
+              "transcript": "Key points:\n- The scoring sheet has 8 areas; compliance is 20 points and critical\n- Make 20 scored mock calls across all six flows\n- Coach feedback after every 5 calls\n- Pass: average 85% with no critical error"
             }
           ]
         },
