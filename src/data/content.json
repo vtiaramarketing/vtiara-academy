@@ -1466,16 +1466,22 @@
           "title": "H1 Cleaning basics and chemicals",
           "lessons": [
             {
+              "title": "Your role and what you must never do",
+              "minutes": 30,
+              "description": "Staff can describe their role and the things housekeeping must never do.",
+              "transcript": "Key points:\n- Housekeeping protects patients: a missed step can spread infection\n- Never touch used needles or blades, lasers or other devices, patient files; never enter a procedure room during a procedure without a nurse or doctor present\n- Keep the cleaning log, washroom log and waste register; make fresh solution labelled with date and time\n- Practice: role-card game: I do it, I call the nurse, or I stay away"
+            },
+            {
               "title": "Clean first, then disinfect",
-              "minutes": 60,
-              "description": "Staff can pick the right cloth, mop and product and handle chemicals safely.",
-              "transcript": "Key points:\n- Clean first, then disinfect: dirt blocks disinfectants\n- Colour-coded cloths and mops: red for toilets and washroom floors, yellow for washbasins and taps, blue for treatment rooms and reception, green for pantry"
+              "minutes": 45,
+              "description": null,
+              "transcript": "Key points:\n- Clean first, then disinfect: dirt blocks disinfectants\n- Colour-coded cloths and mops: red for toilets and washroom floors, yellow for washbasins and taps, blue for treatment rooms and reception, green for pantry\n- Never swap colours; wash and dry cloths and mop heads, store them by colour\n- Practice: colour-sort cloths and mops against 12 areas"
             },
             {
               "title": "Chemical safety",
-              "minutes": 60,
+              "minutes": 45,
               "description": null,
-              "transcript": "Key points:\n- Read the label every time; wear gloves and, where the label says so, eye protection\n- Never mix chemicals; bleach mixed with acids or ammonia products gives toxic gas\n- Keep every bottle labelled; never pour chemicals into drink bottles\n- Practice: identify 10 products from labels; match product to area"
+              "transcript": "Key points:\n- Read the label every time: use, dilution, contact time, protective equipment\n- Never mix chemicals; bleach mixed with acids or ammonia products gives toxic gas\n- Keep every bottle labelled; never pour chemicals into drink bottles\n- Splash on skin or in eyes: rinse with running water and tell your supervisor\n- Practice: identify 10 products from labels; match product to area"
             }
           ]
         },
@@ -1484,21 +1490,27 @@
           "lessons": [
             {
               "title": "Dilution and contact time",
-              "minutes": 120,
+              "minutes": 90,
               "description": "Staff can dilute correctly, clean a room in the right order and manage a spill.",
-              "transcript": "Key points:\n- Dilution and contact time come from the product label; typical chlorine strengths 0.1% (1,000 ppm) for general surfaces and 1% (10,000 ppm) for blood or body-fluid spills; confirm with the branch policy\n- Make fresh solution each day and label it with date and time"
+              "transcript": "Key points:\n- Dilution and contact time come from the product label; typical chlorine strengths 0.1% (1,000 ppm) for general surfaces and 1% (10,000 ppm) for blood or body-fluid spills; confirm with the branch policy\n- Add the product to the water; measure, do not guess\n- Make fresh solution each day and label it with date and time\n- Practice: dilution exercise with measuring cups"
             },
             {
               "title": "Cleaning order and high-touch surfaces",
-              "minutes": 120,
+              "minutes": 90,
               "description": null,
-              "transcript": "Key points:\n- Clean to dirty, top to bottom, far to near; use two-bucket mopping\n- High-touch surfaces first: door handles, switches, bed rails, trolley handles, chair arms, taps"
+              "transcript": "Key points:\n- Clean to dirty, top to bottom, far to near; use two-bucket mopping\n- High-touch surfaces first: door handles, switches, bed rails, trolley handles, chair arms, taps\n- Put up a wet floor sign before mopping\n- Practice: plan the cleaning order for the mock treatment room, then clean it"
             },
             {
-              "title": "Room turnover and spills",
-              "minutes": 120,
+              "title": "Room turnover, end-of-day and washrooms",
+              "minutes": 90,
               "description": null,
-              "transcript": "Key points:\n- Treatment room turnover between patients, end-of-day deep clean, washroom routine\n- Spill response (SOP-HK-04)\n- Practice: dilution exercise with measuring cups; timed cleaning of a mock treatment room (target 10 minutes)"
+              "transcript": "Key points:\n- Treatment room turnover between patients, target about 10 minutes (SOP-HK-01)\n- End-of-day deep clean: fresh solution, all rooms, cloths washed, waste moved, cupboard locked\n- Washrooms at least 3 times a day with red-code tools, logged (SOP-HK-03)\n- Practice: timed cleaning of a mock treatment room (target 10 minutes)"
+            },
+            {
+              "title": "Spill response",
+              "minutes": 90,
+              "description": null,
+              "transcript": "Key points:\n- Keep people away and tell the nurse first (SOP-HK-04)\n- Wear gloves and apron; cover, apply 1% solution for the contact time, scoop into the yellow bag, clean and disinfect, wash hands, record\n- Never wipe a spill dry; never pick up broken glass or sharps; large spills are for the nurse\n- Practice: spill drill with coloured water in groups of three"
             }
           ]
         },
@@ -1507,21 +1519,27 @@
           "lessons": [
             {
               "title": "Biomedical waste colour bins",
-              "minutes": 120,
+              "minutes": 90,
               "description": "Staff separate waste correctly, handle linen safely and respect procedure and laser room rules.",
-              "transcript": "Key points:\n- Yellow: soiled dressings, cotton, gauze, contaminated items, expired medicines; red: contaminated plastics such as tubing, syringes without needles, gloves\n- White translucent puncture-proof container: needles and blades; blue box: glass vials and ampoules; black bag: general waste\n- Confirm current Biomedical Waste Management Rules, 2016 and your waste vendor's instructions"
+              "transcript": "Key points:\n- Yellow: soiled dressings, cotton, gauze, contaminated items, expired medicines; red: contaminated plastics such as tubing, syringes without needles, gloves\n- White translucent puncture-proof container: needles and blades; blue box: glass vials and ampoules; black bag: general waste\n- Housekeeping never handles needles or blades; if unsure which bin, ask the nurse\n- Confirm current Biomedical Waste Management Rules, 2016 and your waste vendor's instructions\n- Practice: sort 30 items into bins"
             },
             {
               "title": "Handling and storing waste",
-              "minutes": 120,
+              "minutes": 75,
               "description": null,
-              "transcript": "Key points:\n- Never mix categories; fill bags only up to three-quarters; never press down a bag; never put hands inside; label with date and branch\n- Keep a waste register; store in the locked waste room; hand over only to the authorised vendor"
+              "transcript": "Key points:\n- Never mix categories; fill bags only up to three-quarters; never press down a bag; never put hands inside; label with date and branch\n- Keep a waste register; store in the locked waste room; hand over only to the authorised vendor\n- Torn or leaking bag: keep people away and tell the nurse\n- Practice: visit the waste room and read the register"
             },
             {
-              "title": "Linen, procedure rooms and laser rooms",
+              "title": "Linen",
+              "minutes": 75,
+              "description": null,
+              "transcript": "Key points:\n- Wear gloves, do not shake linen, bag soiled linen at the point of use and carry it in a closed bag\n- Keep soiled and clean linen apart; clean linen on closed shelves off the floor\n- Dropped clean linen counts as soiled\n- Practice: remove, roll, bag and replace linen on a practice bed"
+            },
+            {
+              "title": "Procedure rooms and laser rooms",
               "minutes": 120,
               "description": null,
-              "transcript": "Key points:\n- Linen: wear gloves, do not shake, carry in a closed bag, keep soiled linen apart\n- Laser room: enter only when the nurse says the device is off; never touch a device or move cables\n- Never touch a loose needle or blade: stay away and call the nurse\n- Practice: sort 30 items into bins; visit the waste room and read the register"
+              "transcript": "Key points:\n- Procedure room: enter only when no procedure is going on, or a nurse or doctor is present and says you may\n- Laser room: enter only when the nurse says the device is off; never touch a device or move cables\n- Never touch a loose needle or blade: stay away and call the nurse\n- Never read or move patient files or screens\n- Practice: scenario cards: laser door open, needle under the bed, loose cable"
             }
           ]
         },
