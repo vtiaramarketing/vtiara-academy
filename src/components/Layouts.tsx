@@ -251,6 +251,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: '/admin/assessments', label: 'Assessments', icon: ListChecks },
   { to: '/admin/practicals', label: 'Practicals', icon: ClipboardCheck },
   { to: '/admin/certificates', label: 'Certificates', icon: Award },
+  { to: '/admin/support', label: 'Learner questions', icon: MessageCircle },
   { to: '/admin/enquiries', label: 'Enquiries', icon: Inbox },
   { to: '/admin/reports', label: 'Reports', icon: BarChart3 },
   { to: '/admin/settings', label: 'Academy settings', icon: Settings },

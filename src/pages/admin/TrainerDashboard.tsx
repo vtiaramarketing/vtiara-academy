@@ -1,26 +1,28 @@
 import { Link } from 'react-router-dom';
-import { CalendarDays, ClipboardCheck, GraduationCap, Users } from 'lucide-react';
+import { CalendarDays, ClipboardCheck, GraduationCap, MessageCircle, Users } from 'lucide-react';
 import { usePortalBase } from '@/lib/portal';
 import { useAuth } from '@/lib/auth';
 import { backend, useQuery } from '@/lib/db';
-import { Badge, Empty, ErrorNote, PageHeader, Spinner, Stat } from '@/components/ui';
+import { ActionCard, Badge, Empty, ErrorNote, PageHeader, Spinner, Stat } from '@/components/ui';
 import { enrolBadge, fmtDate, fmtTime } from '@/lib/utils';
-import type { BatchAvailability, Booking, Course, Enrolment, PracticalAssessment, Profile } from '@/lib/types';
+import type { BatchAvailability, Booking, Course, Enrolment, LessonQuestion, PracticalAssessment, Profile } from '@/lib/types';
 
 export default function TrainerDashboard() {
   const base = usePortalBase();
   const { user } = useAuth();
   const { data, loading, error } = useQuery(async () => {
-    const [batches, bookings, courses, profiles, enrols, practicals] = await Promise.all([
+    const [batches, bookings, courses, profiles, enrols, practicals, questions] = await Promise.all([
       backend.select<BatchAvailability>('v_batch_availability', { eq: { trainer_id: user!.id }, order: ['starts_on'] }),
       backend.select<Booking>('batch_bookings'), backend.select<Course>('courses'), backend.select<Profile>('profiles'),
       backend.select<Enrolment>('course_enrolments'), backend.select<PracticalAssessment>('practical_assessments'),
+      backend.select<LessonQuestion>('lesson_questions').catch(() => [] as LessonQuestion[]),
     ]);
-    return { batches, bookings, courses, profiles, enrols, practicals };
+    return { batches, bookings, courses, profiles, enrols, practicals, questions };
   }, [user?.id]);
   if (loading) return <Spinner />;
   if (error || !data) return <ErrorNote message={error ?? 'Could not load your dashboard'} />;
-  const { batches, bookings, courses, profiles, enrols, practicals } = data;
+  const { batches, bookings, courses, profiles, enrols, practicals, questions } = data;
+  const openQuestions = questions.filter((q) => !q.answer).length;
   const mine = new Set(batches.map((b) => b.id));
   const myBookings = bookings.filter((b) => mine.has(b.batch_id) && b.status !== 'cancelled');
   const learnerIds = [...new Set(myBookings.map((b) => b.user_id))];
@@ -37,7 +39,11 @@ export default function TrainerDashboard() {
         <Stat label="Assigned courses" value={myCourses.length} icon={<GraduationCap className="h-5 w-5" />} />
         <Stat label="Upcoming batches" value={upcoming.length} icon={<CalendarDays className="h-5 w-5" />} />
         <Stat label="My learners" value={learnerIds.length} icon={<Users className="h-5 w-5" />} />
-        <Stat label="Practicals to approve" value={pending.length} tone="gold" icon={<ClipboardCheck className="h-5 w-5" />} />
+        <Stat label="Practicals to approve" hint="Passed, waiting for you" value={pending.length} tone="gold" icon={<ClipboardCheck className="h-5 w-5" />} />
+      </div>
+      <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <ActionCard urgent count={openQuestions} icon={<MessageCircle className="h-5 w-5" />} title="Learner questions" waitingText={`${openQuestions === 1 ? 'A learner is' : `${openQuestions} learners are`} waiting for your answer.`} doneText="All questions have been answered." to={`${base}/support`} cta="Answer questions" />
+        <ActionCard urgent count={pending.length} icon={<ClipboardCheck className="h-5 w-5" />} title="Practical results to approve" waitingText={`${pending.length} learner${pending.length === 1 ? ' has' : 's have'} passed the practical and need${pending.length === 1 ? 's' : ''} your approval.`} doneText="No practical results waiting." to={`${base}/practicals`} cta="Review and approve" />
       </div>
       <div className="mt-6 grid gap-5 lg:grid-cols-2">
         <div className="card">

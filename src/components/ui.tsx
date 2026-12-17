@@ -321,3 +321,22 @@ export function useAction() {
 export function ConfirmButton({ children, onConfirm, className, message }: { children: ReactNode; onConfirm: () => void; className?: string; message: string }) {
   return <button className={className} onClick={() => window.confirm(message) && onConfirm()}>{children}</button>;
 }
+
+
+/** A big, plain-language "what needs doing" card for dashboards. Count 0 shows a calm "all clear" state. */
+export function ActionCard({ count, title, doneText, waitingText, to, cta, icon, urgent }: { count: number; title: string; doneText: string; waitingText: string; to: string; cta: string; icon: ReactNode; urgent?: boolean }) {
+  const clear = count === 0;
+  return (
+    <div className={cn('card flex flex-col !p-5', !clear && urgent && 'border-gold/60 ring-1 ring-gold/30')}>
+      <div className="flex items-start gap-3">
+        <div className={cn('rounded-xl p-2.5', clear ? 'bg-emerald-50 text-emerald-600' : 'bg-gold-soft text-amber-700')}>{icon}</div>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold">{title}</p>
+          <p className="mt-0.5 text-sm text-navy/65">{clear ? doneText : waitingText}</p>
+        </div>
+        <p className={cn('ml-auto text-3xl font-semibold tabular-nums', clear ? 'text-emerald-600' : 'text-navy')}>{clear ? '✓' : count}</p>
+      </div>
+      {!clear && <Link to={to} className="btn-primary btn-sm mt-4 self-start">{cta}</Link>}
+    </div>
+  );
+}

@@ -4,7 +4,7 @@ import { AlertTriangle, CheckCircle2, MessageCircle } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { backend, useQuery } from '@/lib/db';
 import { Badge, Empty, ErrorNote, PageHeader, ProgressBar, Spinner, StatusBadge, Table, useAction, useToast } from '@/components/ui';
-import { fmtDate, STATUS_LABEL } from '@/lib/utils';
+import { fmtDate, STATUS_LABEL, waitingFor } from '@/lib/utils';
 import type { BatchAvailability, Booking, Course, Enrolment, Lesson, LessonQuestion, Profile } from '@/lib/types';
 
 /** Students enrolled in the tutor's own batches, with progress and at-risk flags. */
@@ -77,15 +77,16 @@ export function TutorLessonReview() {
 export function TutorSupport() {
   const { user } = useAuth();
   const { data, loading, error, reload } = useQuery(async () => {
-    const [qs, lessons, profiles] = await Promise.all([backend.select<LessonQuestion>('lesson_questions', { order: ['created_at', false] }), backend.select<Lesson>('lessons'), backend.select<Profile>('profiles')]);
-    return { qs, lessons, profiles };
+    const [qs, lessons, profiles, courses] = await Promise.all([backend.select<LessonQuestion>('lesson_questions', { order: ['created_at', false] }), backend.select<Lesson>('lessons'), backend.select<Profile>('profiles'), backend.select<Course>('courses')]);
+    return { qs, lessons, profiles, courses };
   }, []);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const toast = useToast();
   const { run, busy } = useAction();
   if (loading) return <Spinner />;
   if (error || !data) return <ErrorNote message={error ?? 'Could not load messages'} />;
-  const open = data.qs.filter((q) => !q.answer);
+  const open = data.qs.filter((q) => !q.answer).sort((a, z) => a.created_at.localeCompare(z.created_at));
+  const courseOfLesson = (lid: string) => { const l = data.lessons.find((x) => x.id === lid); return l ? data.courses.find((c) => c.id === l.course_id)?.title : ''; };
   const answered = data.qs.filter((q) => q.answer);
   const answer = (q: LessonQuestion) => run(async () => {
     await backend.update('lesson_questions', { id: q.id }, { answer: drafts[q.id], answered_by: user!.id });
@@ -93,12 +94,12 @@ export function TutorSupport() {
   });
   return (
     <>
-      <PageHeader title="Messages and support" subtitle="Questions learners asked while studying a lesson." />
+      <PageHeader title="Learner questions" subtitle="Questions learners asked while studying a lesson. Oldest first, so the longest wait is answered first." />
       <h2 className="mb-3 flex items-center gap-2 font-semibold"><MessageCircle className="h-4 w-4 text-teal" />Waiting for a reply ({open.length})</h2>
       {open.length === 0 ? <Empty title="You are all caught up">New learner questions will appear here.</Empty> : (
         <ul className="space-y-3">{open.map((q) => (
           <li key={q.id} className="card !p-5">
-            <p className="text-xs text-navy/55">{data.profiles.find((p) => p.id === q.user_id)?.full_name ?? 'Learner'} · {data.lessons.find((l) => l.id === q.lesson_id)?.title} · {fmtDate(q.created_at)}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs text-navy/55"><strong className="text-navy">{data.profiles.find((p) => p.id === q.user_id)?.full_name ?? 'Learner'}</strong> · {courseOfLesson(q.lesson_id)} · Lesson: {data.lessons.find((l) => l.id === q.lesson_id)?.title}</p><Badge tone={Date.now() - Date.parse(q.created_at) > 2 * 864e5 ? 'red' : 'gold'}>Asked {waitingFor(q.created_at)}</Badge></div>
             <p className="mt-1 font-medium">{q.question}</p>
             <textarea className="input mt-3" rows={2} placeholder="Write a helpful, role-appropriate answer" value={drafts[q.id] ?? ''} onChange={(e) => setDrafts({ ...drafts, [q.id]: e.target.value })} aria-label="Your reply" />
             <button className="btn-primary btn-sm mt-2" disabled={busy || !(drafts[q.id] ?? '').trim()} onClick={() => answer(q)}>Send reply</button>

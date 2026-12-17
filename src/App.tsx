@@ -86,6 +86,7 @@ export default function App() {
           <Route path="certificates" element={<CertificatesAdmin />} />
           <Route path="reports" element={<Reports />} />
           <Route path="audit" element={<Audit />} />
+          <Route path="support" element={<TutorSupport />} />
           <Route path="enquiries" element={<Enquiries />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>

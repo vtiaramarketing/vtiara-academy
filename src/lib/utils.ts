@@ -7,6 +7,12 @@ export const DISCLAIMER =
 
 export const fmtDate = (d?: string | null) =>
   d ? new Date(d.length === 10 ? d + 'T00:00:00' : d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+/** "today", "1 day", "5 days" since a date, for waiting times. */
+export const waitingFor = (d?: string | null) => {
+  if (!d) return '';
+  const days = Math.floor((Date.now() - Date.parse(d)) / 864e5);
+  return days <= 0 ? 'today' : days === 1 ? '1 day ago' : `${days} days ago`;
+};
 export const fmtTime = (t?: string | null) => {
   if (!t) return '';
   const [h, m] = t.split(':').map(Number);
